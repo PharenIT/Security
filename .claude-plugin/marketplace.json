@@ -1,0 +1,14 @@
+{
+  "name": "pharen",
+  "description": "Audit skills by Pharen: read-only white-box reviews of your own code.",
+  "owner": {
+    "name": "Pharen"
+  },
+  "plugins": [
+    {
+      "name": "pharen-security",
+      "source": "./",
+      "description": "Read-only white-box audits of your own code: security, scalability, AI slop, reliability and data protection."
+    }
+  ]
+}

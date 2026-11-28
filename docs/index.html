@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pharen Security – KI-Sicherheitsprüfung für euren eigenen Code</title>
+<meta name="description" content="Pharen Security prüft euer Repository mit KI: White-Box-Pentest, Security-Audit, Skalierung, AI-Slop, Zuverlässigkeit und Datenschutz. Privat kostenlos, im Unternehmen einmalig 100 €. Nur lesend, als Desktop-App, Claude-Code-Plugin und Skill für Codex.">
+<link rel="canonical" href="https://pharenit.github.io/Security/">
+<link rel="icon" href="pharen-mark.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pharen Security – KI-Sicherheitsprüfung für euren eigenen Code">
+<meta property="og:description" content="White-Box-Pentest, Security-Audit, Skalierung, AI-Slop, Zuverlässigkeit und Datenschutz. Nur lesend, über euer Claude- oder ChatGPT-Abo.">
+<meta property="og:url" content="https://pharenit.github.io/Security/">
+<meta property="og:image" content="https://pharenit.github.io/Security/overview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Pharen Security",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "macOS",
+  "description": "KI-gestützte White-Box-Sicherheitsprüfung für den eigenen Code: Pentest, Security-Audit, Skalierung, AI-Slop, Zuverlässigkeit und Datenschutz.",
+  "offers": [
+    { "@type": "Offer", "name": "Private Nutzung", "price": "0", "priceCurrency": "EUR" },
+    { "@type": "Offer", "name": "Nutzung im Unternehmen, einmalig", "price": "100", "priceCurrency": "EUR" }
+  ],
+  "url": "https://github.com/PharenIT/Security",
+  "publisher": { "@type": "Organization", "name": "Pharen", "url": "https://pharen.de" }
+}
+</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: #fff; --side: #f8f8f7; --ink: #232321; --muted: #646460; --line: #e2e2de; --inverse: #fff;
+  --shadow: 0 5px 24px #18181112, 0 1px 4px #1818110a;
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #232322; --side: #1c1c1b; --ink: #f3f3ef; --muted: #b3b3ad; --line: #40403d; --inverse: #1e1e1c; --shadow: 0 6px 28px #0004, 0 1px 4px #0003; }
+  .mark { filter: invert(1) }
+}
+* { box-sizing: border-box }
+body { margin: 0 }
+a { color: inherit }
+:focus-visible { outline: 2px solid var(--muted); outline-offset: 3px }
+.wrap { width: min(1080px, 100% - 32px); margin-inline: auto }
+header { position: sticky; top: 0; z-index: 1; background: var(--paper); border-bottom: 1px solid var(--line) }
+header .wrap, footer .wrap { display: flex; align-items: center; gap: 8px 22px; flex-wrap: wrap; padding-block: 12px }
+.brand { display: flex; align-items: center; gap: 7px; margin-right: auto; font-weight: 660; letter-spacing: -.045em; text-decoration: none }
+.mark { width: 36px; height: 36px }
+nav { display: flex; gap: 6px 22px; flex-wrap: wrap }
+nav a, footer a { color: var(--muted); text-decoration: none; font-size: 14.5px }
+nav a:hover, footer a:hover { color: var(--ink) }
+.button { display: inline-block; padding: 10px 18px; border: 1px solid var(--line); border-radius: 11px; font-weight: 550; text-decoration: none }
+.button:hover { background: var(--side) }
+.button.primary { background: var(--ink); border-color: var(--ink); color: var(--inverse) }
+.button.primary:hover { opacity: .85 }
+.hero { padding: 72px 0 40px; text-align: center }
+.pill { display: inline-block; margin-bottom: 18px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: 13.5px }
+h1 { margin: 0 auto 16px; max-width: 17em; font-size: clamp(32px, 6vw, 54px); line-height: 1.08; letter-spacing: -.035em; text-wrap: balance }
+.lead { margin: 0 auto 28px; max-width: 38em; color: var(--muted); font-size: 18px; text-wrap: pretty }
+.actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap }
+.shot { display: block; width: 100%; height: auto; margin-top: 48px; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow) }
+section { padding: 56px 0 }
+h2 { margin: 0 0 8px; font-size: clamp(24px, 4vw, 32px); letter-spacing: -.025em }
+section > .wrap > p { margin: 0 0 28px; max-width: 44em; color: var(--muted) }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px }
+/* The app card spans the row so both command cards are wide enough for their commands. */
+#nutzen .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)) }
+#nutzen .card:first-child { grid-column: 1 / -1 }
+.card { padding: 20px; border: 1px solid var(--line); border-radius: 14px }
+.card h3 { margin: 0 0 6px; font-size: 16.5px }
+.card p { margin: 0; color: var(--muted); font-size: 14.5px }
+.card a { color: var(--ink); font-weight: 550 }
+pre { margin: 12px 0 0; padding: 12px 14px; overflow-x: auto; border-radius: 10px; background: var(--side); font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace }
+.band { background: var(--side); border-block: 1px solid var(--line) }
+footer { border-top: 1px solid var(--line) }
+footer span { margin-right: auto; color: var(--muted); font-size: 14.5px }
+@media (max-width: 480px) { nav { gap: 6px 13px } nav a { font-size: 14px } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><img class="mark" src="pharen-mark.svg" alt="">Pharen Security</a>
+    <nav aria-label="Hauptnavigation">
+      <a href="#pruefungen">Prüfungen</a>
+      <a href="#nutzen">Nutzen</a>
+      <a href="https://pharen.de">Pharen</a>
+      <a href="https://hub.pharen.de">Pharen Hub</a>
+      <a href="https://github.com/PharenIT/Security">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <span class="pill">Privat kostenlos · im Unternehmen einmalig 100 € · von <a href="https://pharen.de">Pharen</a></span>
+    <h1>Die KI-Sicherheitsprüfung für euren eigenen Code</h1>
+    <p class="lead">Pharen Security liest euer Repository, ändert nichts und liefert einen Bericht, mit dem Entwicklung und Geschäftsführung arbeiten können: jeder Endpunkt, jeder Befund mit Datei und Zeile, dazu die Schritte zum Nachvollziehen und Beheben.</p>
+    <div class="actions">
+      <a class="button primary" href="https://github.com/PharenIT/Security">Auf GitHub ansehen</a>
+      <a class="button" href="#nutzen">So nutzt ihr es</a>
+    </div>
+    <img class="shot" src="overview.png" width="2880" height="1800" alt="Übersicht der offenen Befunde nach Schweregrad in Pharen Security (Beispieldaten)">
+  </div>
+
+  <section id="pruefungen">
+    <div class="wrap">
+      <h2>Was geprüft wird</h2>
+      <p>Gebaut für Django, Vue, Python, TypeScript, CI/CD und Container. Die KI-Prüfungen arbeiten mit jedem Stack.</p>
+      <div class="grid">
+        <div class="card"><h3>Pentest</h3><p>White-Box-Sicherheitsprüfung: Anmeldung, Berechtigungen und Mandantentrennung, Eingaben, Geheimnisse, Konfiguration, CI/CD. Befunde mit CVSS 4.0.</p></div>
+        <div class="card"><h3>Security-Audit</h3><p>Dieselbe Prüfung nach den Angriffsklassen und Belegregeln des security-audit-Skills von Cloudflare.</p></div>
+        <div class="card"><h3>Skalierung</h3><p>N+1-Abfragen, fehlende Indizes, Listen ohne Grenze, langsame Arbeit im Aufruf. Bewertet jeden Endpunkt.</p></div>
+        <div class="card"><h3>AI-Slop</h3><p>Toter, doppelter und halbfertiger Code, der plausibel aussieht, aber nirgends richtig verdrahtet ist.</p></div>
+        <div class="card"><h3>Zuverlässigkeit</h3><p>Fehlende Zeitlimits, unsichere Wiederholungen, Wettläufe, verschluckte Fehler, doppelt laufende Jobs.</p></div>
+        <div class="card"><h3>Datenschutz</h3><p>Wo personenbezogene Daten gespeichert, protokolliert und weitergegeben werden. Die technische Grundlage für die DSGVO, keine Rechtsberatung.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Nur lesend, über euer eigenes Abo</h2>
+      <p>Die Prüfung läuft über Claude Code oder Codex, die ihr schon habt. Kein API-Schlüssel, kein weiterer Dienst, der euren Code bekommt.</p>
+      <div class="grid">
+        <div class="card"><h3>Deep Scan</h3><p>Teilt große Repositories in Bereiche und prüft mehrere gleichzeitig. Ein unterbrochener Lauf macht dort weiter, wo er stand.</p></div>
+        <div class="card"><h3>Live dabei</h3><p>Plan, Bereiche, jeder gefundene Endpunkt und jeder Befund erscheinen in dem Moment, in dem sie belegt sind.</p></div>
+        <div class="card"><h3>Berichte für Entscheider</h3><p>Zusammenfassung, Umfang, Abdeckung und Befunde im Detail. Ein Zwischenbericht geht jederzeit.</p></div>
+      </div>
+      <img class="shot" src="endpoints.png" width="2880" height="1800" loading="lazy" alt="Tabelle aller Endpunkte mit Urteil zu Sicherheit und Skalierung (Beispieldaten)">
+    </div>
+  </section>
+
+  <section id="nutzen">
+    <div class="wrap">
+      <h2>Drei Wege, es zu nutzen</h2>
+      <p>Die Prüfaufträge der App liegen als Skills im Repository. Ihr könnt sie auch ohne die App verwenden.</p>
+      <div class="grid">
+        <div class="card"><h3>Desktop-App</h3><p>Native App für macOS mit Projekten, geplanten Prüfungen, Befundliste und Berichten. <a href="https://github.com/PharenIT/Security#build-from-source">Aus dem Quelltext bauen</a></p></div>
+        <div class="card"><h3>Claude-Code-Plugin</h3><p>Zwei Zeilen in Claude Code, dann nach einem Audit fragen.</p><pre>/plugin marketplace add PharenIT/Security
+/plugin install pharen-security@pharen</pre></div>
+        <div class="card"><h3>Skill für Codex und andere Agents</h3><p>Die Skills nach <code>~/.agents/skills</code> kopieren oder mit der Skills-CLI holen.</p><pre>npx skills add PharenIT/Security</pre></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Von Pharen</h2>
+      <p>Privat und für nicht kommerzielle Zwecke ist Pharen Security kostenlos. Im Unternehmen kostet es einmalig 100 €: <a href="https://pharen.de/kontakt">Lizenz anfragen</a>.</p>
+      <div class="grid">
+        <div class="card"><h3>Pharen</h3><p>KI-Agentur aus Leipzig: Agenten, Automation und Workshops für den Mittelstand. <a href="https://pharen.de">pharen.de</a></p></div>
+        <div class="card"><h3>Pharen Hub</h3><p>Der KI-Workspace für euer ganzes Unternehmen. <a href="https://hub.pharen.de">hub.pharen.de</a></p></div>
+        <div class="card"><h3>Mitmachen</h3><p>Fehler melden, Ideen einbringen, Code ansehen. <a href="https://github.com/PharenIT/Security">GitHub</a></p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Nur für Code, den ihr besitzt oder prüfen dürft. Bilder zeigen Beispieldaten.</span>
+    <a href="https://pharen.de">Pharen</a>
+    <a href="https://hub.pharen.de">Pharen Hub</a>
+    <a href="https://github.com/PharenIT/Security">GitHub</a>
+    <a href="https://github.com/PharenIT/Security/blob/main/LICENSE.md">Lizenz</a>
+    <a href="https://pharen.de/impressum">Impressum</a>
+    <a href="https://pharen.de/datenschutz">Datenschutz</a>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,19 @@
+rules:
+  - id: pharen.ci.token-permissions
+    languages: [yaml]
+    pattern: "permissions: write-all"
+    paths:
+      include: ["**/.github/workflows/*.yml", "**/.github/workflows/*.yaml"]
+    severity: WARNING
+    message: Workflow gewährt dem Token Schreibrechte auf alle Bereiche.
+  - id: pharen.ci.mutable-action-ref
+    languages: [yaml]
+    patterns:
+      - pattern: "uses: $ACTION"
+      - metavariable-regex:
+          metavariable: $ACTION
+          regex: '^[A-Za-z0-9_.-]+/[^@\s]+@(?![A-Fa-f0-9]{40}$).+'
+    paths:
+      include: ["**/.github/workflows/*.yml", "**/.github/workflows/*.yaml"]
+    severity: WARNING
+    message: Externe Action verwendet eine veränderliche Referenz. Commit-SHA prüfen.

@@ -1,0 +1,22 @@
+rules:
+  - id: pharen.client.credentials-in-storage
+    languages: [javascript, typescript]
+    patterns:
+      - pattern-either:
+          - pattern: localStorage.setItem($KEY, ...)
+          - pattern: sessionStorage.setItem($KEY, ...)
+          - pattern: window.localStorage.setItem($KEY, ...)
+          - pattern: window.sessionStorage.setItem($KEY, ...)
+      - metavariable-regex:
+          metavariable: $KEY
+          regex: (?i).*(token|jwt|secret|passwor|session|auth).*
+    message: Zugangsdaten liegen im Web Storage und sind für jedes Skript der Seite lesbar. Ein HttpOnly-Cookie prüfen.
+    severity: WARNING
+  - id: pharen.client.code-from-text
+    languages: [javascript, typescript]
+    pattern-either:
+      - pattern: new Function(...)
+      - pattern: document.write(...)
+      - pattern: document.writeln(...)
+    message: Code oder HTML entsteht zur Laufzeit aus Text. Prüfen, ob fremde Daten hineingelangen.
+    severity: WARNING

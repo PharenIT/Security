@@ -1,0 +1,28 @@
+rules:
+  - id: pharen.drf.serializer-all-fields
+    languages: [python]
+    patterns:
+      - pattern-inside: |
+          class Meta:
+              ...
+      - pattern: fields = "__all__"
+    message: Serializer gibt alle Modellfelder frei. Felder einzeln benennen, damit interne Werte weder gelesen noch gesetzt werden.
+    severity: WARNING
+  - id: pharen.drf.checks-switched-off
+    languages: [python]
+    pattern-either:
+      - pattern: authentication_classes = []
+      - pattern: authentication_classes = ()
+      - pattern: permission_classes = []
+      - pattern: permission_classes = ()
+    message: View schaltet Anmeldung oder Berechtigungsprüfung ab. Prüfen, ob der Endpunkt öffentlich sein soll.
+    severity: WARNING
+  - id: pharen.drf.default-allow-any
+    languages: [python]
+    pattern-either:
+      - pattern: |
+          {..., "DEFAULT_PERMISSION_CLASSES": [..., "rest_framework.permissions.AllowAny", ...], ...}
+      - pattern: |
+          {..., "DEFAULT_PERMISSION_CLASSES": (..., "rest_framework.permissions.AllowAny", ...), ...}
+    message: Alle Endpunkte sind ohne Anmeldung erreichbar, solange eine View nichts anderes festlegt. Standard auf IsAuthenticated setzen.
+    severity: ERROR

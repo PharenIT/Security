@@ -1,0 +1,28 @@
+rules:
+  - id: pharen.browser.untrusted-html
+    languages: [javascript, typescript]
+    mode: taint
+    pattern-sources:
+      - pattern-either:
+          - pattern: location.hash
+          - pattern: location.search
+          - pattern: window.location.hash
+          - pattern: window.location.search
+    pattern-sanitizers:
+      - pattern: DOMPurify.sanitize(...)
+    pattern-sinks:
+      - patterns:
+          - pattern: $NODE.innerHTML = $HTML
+          - focus-metavariable: $HTML
+    message: URL-Daten erreichen eine HTML-Zuweisung. Textausgabe oder HTML-Bereinigung prüfen.
+    severity: ERROR
+  - id: pharen.node.tls-validation
+    languages: [javascript, typescript]
+    pattern: "({..., rejectUnauthorized: false, ...})"
+    message: TLS-Zertifikatsprüfung ist in den Verbindungsoptionen deaktiviert.
+    severity: WARNING
+  - id: pharen.web.cookie-flags
+    languages: [javascript, typescript]
+    pattern: $RES.cookie($NAME, $VALUE, {..., httpOnly:false, ...})
+    message: Cookie kann von JavaScript gelesen werden. Bei Sitzungscookies HttpOnly setzen.
+    severity: WARNING

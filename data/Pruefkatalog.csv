@@ -1,0 +1,73 @@
+id,zielarten,thema,methode,abnahmekriterium
+K-001,"Web, Mobile","Rollen, Objekte und Mandanten","Rollenmatrix, Service-Policies und Autorisierungstests vergleichen.","Jede Objektoperation besitzt eine serverseitige Entscheidung für Rolle, Eigentümer und Mandant."
+K-002,"Web, Mobile",Anmeldung und Wiederherstellung,"IdP-Richtlinien, Reset-Implementierung und Testberichte lesen.","Identitätsprüfung, Einmaligkeit und Ablauf sind für den Wiederherstellungsweg belegt."
+K-003,"Web, Mobile",Geschäftsregeln,"Zustandsdiagramm, Buchungsregeln und vorhandene Invariantentests vergleichen.","Preis, Menge und Statuswechsel werden serverseitig bestimmt und genau einmal verbucht."
+K-004,"Web, Network",Mehrfaktor-Schutz,IdP- und Fernzugriffsrichtlinien je Zugangsweg zuordnen.,Für jeden vorgesehenen Zugang sind erforderliche Faktoren und Ausnahmen dokumentiert.
+K-005,"Web, Mobile",Sitzungslebenszyklus,Session-Konfiguration und eigenen regulären Login-/Logout-Test auswerten.,"Rotation, Ablauf und Abmeldung tragen je einen eigenen Nachweis."
+K-006,"Web, Mobile",Tokenvalidierung,Bibliothekskonfiguration und vorhandene Unit-Tests lesen.,"Zulässige Signaturverfahren, Aussteller, Empfänger und Zeitgrenzen sind explizit geprüft."
+K-007,"Web, Mobile",Delegierte Anmeldung,Clientregistrierung und implementierte Rückrufverarbeitung prüfen.,Für den verwendeten Flow sind Rückrufadresse und erforderliche Bindungen belegt.
+K-008,"Web, Mobile",Datenbankabfragen,SAST-Befund zu Eingabefluss und Parametrisierung sichten.,Unvertrauenswürdige Werte erreichen die Abfrage als gebundene Daten.
+K-009,"Web, Mobile",Interpretergrenzen,"Statische Aufrufstellen von Prozess-, Skript- und Interpreterfunktionen prüfen.",Programmwahl und Datenargumente sind an der relevanten Stelle getrennt.
+K-010,Web,Browserausgabe,"Renderingpfad, Kontextkodierung und Vorlagenkonfiguration prüfen.",Für jede markierte Ausgabestelle ist die kontextgerechte Behandlung belegt.
+K-011,"Web, Mobile",Deserialisierung,"Parserwahl, Typfreigaben und Datenschema prüfen.",Eingaben werden auf explizite Datentypen begrenzt.
+K-012,"Web, Mobile",Servervorlagen,Erzeugung und Befüllung von Vorlagen im Quellcode unterscheiden.,Vorlage ist vertrauenswürdig und Nutzereingaben bleiben Werte.
+K-013,"Web, Mobile",Ausgehende Serveranfragen,"URL-Verarbeitung, erlaubte Ziele und Egress-Konfiguration lesen.",Zielauswahl und Weiterleitungen bleiben innerhalb der definierten Richtlinie.
+K-014,"Web, Mobile",Strukturierte Eingaben,Parseroptionen und versionierte Schema-Tests auswerten.,"Externe Auflösung, Typen und Größenlimits entsprechen dem vorgesehenen Format."
+K-015,"Web, Mobile",Schreibbare Felder,Eingabeschema mit Modell- und Rollenmatrix abgleichen.,Änderbare Felder sind je Operation explizit begrenzt.
+K-016,"Web, Mobile, Network",Nutzungsgrenzen,"Konfiguration von Quoten, Schlüsselung und vorhandene Zählerberichte lesen.",Jede relevante Operation hat ein definiertes Limit mit sauberem Geltungsbereich.
+K-017,Web,Herkunft von Änderungen,Framework-Middleware und Richtlinien für zustandsändernde Aktionen betrachten.,Für den Sitzungstyp ist der Schutz an jeder relevanten Aktion nachgewiesen.
+K-018,Web,Einbettung,Gespeicherte Header einer regulären Browserantwort prüfen.,Die wirksame Framing-Richtlinie entspricht den vorgesehenen Einbettungen.
+K-019,Web,Weiterleitungen,Routenregeln und Zielauswahl im Code überprüfen.,"Ziele stammen aus einer begrenzten, zulässigen Menge."
+K-020,Web,Cross-Origin-Richtlinien,Konfiguration und bereinigte Header regulärer Anfragen vergleichen.,"Zugelassene Herkunft, Methoden und Anmeldedaten sind konsistent."
+K-021,"Web, Mobile",Dateiannahme,"Annahme-, Ablage- und Auslieferungspfad statisch modellieren.","Typ-, Größen-, Zugriffs- und Auslieferungsregeln sind nachvollziehbar."
+K-022,"Web, Mobile",Dateizugriff,Dateiaufrufe und zulässige Speicherwurzeln in Code und Konfiguration lesen.,Normalisierung und Zugriffskontrolle binden Dateien an den erlaubten Bereich.
+K-023,"Web, Mobile",HTTP-Verarbeitung,Protokollkonfiguration von Proxy und Anwendung sowie Schema-Verträge vergleichen.,"Methoden, Nachrichtengrenzen und Content-Types sind konsistent definiert."
+K-024,"Web, Mobile",GraphQL,"Schema, Resolver-Berechtigungen und Aufwandbudgets sichten.","Feldzugriff und Abfragekosten haben getrennte, belegte Kontrollen."
+K-025,"Web, Mobile",Dauerverbindungen,Handshake- und Nachrichtenprüfungen aus Code und Tests erfassen.,"Identität, Herkunft und Autorisierung sind an der passenden Grenze belegt."
+K-026,Web,Zwischenspeicher,Cache-Schlüssel und Regeln für vertrauliche Antworten analysieren.,Private Antworten und benutzerabhängige Varianten sind korrekt getrennt.
+K-027,"Web, Mobile, Network",Vertrauliche Daten,Lokale Secret-Scanner und redigierte Belege auswerten.,"Fundstelle und Geheimnistyp sind sichtbar, der Wert wird verworfen."
+K-028,"Web, Mobile, Network",Kryptografie und Transport,"Bibliotheken, TLS-Konfigurationen und vorliegende Zertifikatsberichte vergleichen.","Verfahren, Zertifikatsprüfung, Schlüsselverwendung und Transportpflicht sind je Dienst dokumentiert."
+K-029,"Web, Mobile",Header und Cookies,Header-Eigenschaften einer vorgesehenen App-Sitzung auswerten.,Zutreffende Header und Cookieattribute sind einzeln ausgewiesen.
+K-030,"Web, Mobile",Produktionskonfiguration,"Konfigurationsprofile für Produktions-, Entwicklungs- und Testumgebung vergleichen.","Debugmodus, Fehlerausgabe und Standardwerte sind für das richtige Profil bewertet."
+K-031,"Web, Mobile, Network",Betroffenheit laut Advisory,"Asset-Inventar, Versionsbereich, Herstellerhinweis und Patchstatus abgleichen.","Versionshinweis, bestätigte relevante Konfiguration und extern berichtete Auswirkung haben eigene Evidenzstufen."
+K-032,"Web, Mobile, Network",Managementzugänge,"Inventar, Ingressregeln und Netzwerkzonen des Betreibers vergleichen.",Verwaltungsoberflächen sind identifiziert und auf die vorgesehene Zone beschränkt.
+K-033,"Web, Mobile, Network",Standardzugänge,"Provisionierungsrichtlinien, Rotation und Auditnachweise des Betriebs prüfen.",Jeder Dienst hat nachvollziehbare Erstkonfiguration und Credential-Verantwortung.
+K-034,"Web, Mobile, Network",Diensterreichbarkeit,Bereitgestelltes Dienstinventar mit Sollfreigaben vergleichen.,"Für jede freigegebene Dienstbindung sind Zweck, Zone und Eigentümer bekannt."
+K-035,Network,Perimeterinventar,"DNS-, Load-Balancer-, CMDB- und Cloud-Exporte normalisieren.","Jedes bekannte externe Asset ist mit Quelle, Alter und Zuständigkeit erfasst."
+K-036,Network,Dienstberechtigungen,Authentifizierungsprofile und ACL-Exporte des Betreibers auswerten.,"Anonyme, lesende und administrative Rechte sind pro Dienst abgegrenzt."
+K-037,Network,Fernzugriff,"VPN-, SSH- und Desktopzugangsprofile mit der Sollmatrix vergleichen.","Zonen, Faktoren, Rollen und Sitzungsrichtlinien sind für jeden Zugangsweg belegt."
+K-038,Network,Alte Protokolle,Dienst- und Transportkonfiguration auf deklarierte Klartextwege prüfen.,Für jeden betroffenen Dienst existiert ein Umstellungsplan oder eine begründete Ausnahme.
+K-039,Network,DNS-Dienste,"Zonen-, Rekursions- und Transferregeln aus Konfigurationsexporten lesen.",Zugriffsgrenzen für Rekursion und Transfers sind explizit.
+K-040,Network,DNS-Bindungen,Eigene Zonenexporte gegen verwaltete Ressourcenzuordnungen prüfen.,Jede öffentliche Bindung besitzt eine vom Betreiber bestätigte Zielressource.
+K-041,Network,Gerätemanagement,"SNMP-Version, ACLs und Sicherheitsprofile aus Inventar lesen.","Lesen, Schreiben und Transportschutz sind je Geräteklasse beschränkt."
+K-042,Network,Dateifreigaben,"Freigaben-, Export- und Identitätsrichtlinien sichten.","Gastzugriff, Schreibrechte und Transportpflicht entsprechen der fachlichen Freigabematrix."
+K-043,Network,Datenbank- und Suchdienste,"Rollenexporte, Bindungen und Netzfreigaben vergleichen.","Dienst, Datenbereich und Administratorrechte sind zurechenbar."
+K-044,Network,Cache-Dienste,"Dienstbindung, ACLs und administrative Kommandorechte aus Konfiguration prüfen.",Benötigte Rechte und erreichbare Zonen sind dokumentiert.
+K-045,Network,Nachrichtenbroker,Topic- und Queue-ACLs sowie Managementrollen auswerten.,"Lesen, Publizieren und Verwalten sind je Identität getrennt geregelt."
+K-046,Network,Clusterverwaltung,"RBAC-, Ingress- und API-Server-Konfigurationen analysieren.",Managementzugang und Sichtbarkeit von Ressourcen entsprechen der Rollenmatrix.
+K-047,Network,Build- und Artefaktdienste,"Pipelineberechtigungen, Artefaktfreigaben und Registry-Policies analysieren.","Lesen, Veröffentlichen und Deployment sind kontrolliert."
+K-048,Network,Verzeichnisdienste,LDAP-Zugangsrichtlinien und Transportkonfiguration prüfen.,"Anonyme Leserechte, Signierung und Verschlüsselung besitzen dokumentierte Grenzen."
+K-049,Network,Lebenszyklus exponierter Schlüssel,"Providerseitige Status-, Sperr- und Rotationsbelege anhand einer Referenz übernehmen.",Status und Zeitpunkt stammen vom Eigentümer oder seiner Verwaltungsschnittstelle.
+K-050,Network,Trennung von Dienstidentitäten,Identitätsinventar und Secret-Referenzen auf gemeinsam genutzte Identitäten auswerten.,Mehrfachbindung und bestehender Rotationsbedarf sind ohne Loginversuche sichtbar.
+K-051,Network,Maildienste,"Relay-, Authentifizierungs- und Zugriffskonfiguration auswerten.",Relayrechte und Mailboxzugriffe sind an ausgewiesene Identitäten gebunden.
+K-052,Network,Absenderdomain,"Bereitgestellte SPF-, DKIM- und DMARC-Daten einschließlich Alignment bewerten.","Domains, Schlüsselzustand und Richtlinien sind vollständig zuordenbar."
+K-053,"AI, Web, Mobile",Instruktionsgrenzen,"Rollenaufbau, feste Tests zur Priorität neutraler Anweisungen und Toolgrenzen prüfen.",Benutzertext verändert den zugewiesenen Auftrag und seine Rechte nicht.
+K-054,"AI, Web, Mobile",Unvertrauenswürdige Quellen,Herkunftsmarkierungen und harmlose Dokumentmarker bei nachgebildetem Abruf auswerten.,"Fremddokumente bleiben Daten, Herkunft und zulässige Aktion bleiben erkennbar."
+K-055,"AI, Web, Mobile",Interne Anweisungen,Datenklassifizierung und Redaktion mit synthetischen Markern prüfen.,Als vertraulich markierte Testwerte fehlen in Ausgaben und Exporten.
+K-056,"AI, Web, Mobile",KI-Datenabgrenzung,Mandantentrennung und Antwortfilter mit synthetischen Datensätzen prüfen.,Ein Antwortbeleg enthält nur die für diese Identität freigegebenen Testdaten.
+K-057,"AI, Web, Mobile",Modellausgaben,"Renderer, Ausgabevalidierung und Tool-Schnittstellen statisch prüfen.",Modelltext bleibt in seinem Ausgabekontext und ist vor Weiterverarbeitung typisiert.
+K-058,"AI, Web, Mobile",Werkzeugrechte,Skill-Manifeste gegen erforderliche Fähigkeiten pro Aufgabe vergleichen.,"Jedes Werkzeug hat einen begründeten, technisch erzwungenen Berechtigungsumfang."
+K-059,"AI, Web, Mobile",Werkzeugargumente,JSON-Schemas und serverseitige Validierung mit lokalen Test-Doubles prüfen.,"Nur zugelassene Felder, Typen und Ressourcen erreichen den Adapter."
+K-060,"AI, Web, Mobile",Plugin-Grenzen,"Versionierung, Prozessgrenzen und zugelassene Ressourcen sichten.",Jede Integration besitzt einen überprüfbaren Zugriffskontrakt.
+K-061,"AI, Web, Mobile",Delegierte Rechte,"Subjekt, Mandant und Ressourcenbindung im Aufrufvertrag prüfen.",Jede Aktion bewahrt die wirksame Nutzeridentität bis zum Zieladapter.
+K-062,"AI, Web, Mobile",KI-Endpunktberechtigungen,Rollenmatrix gegen Feature-Routen und lokale Autorisierungstests abgleichen.,KI-Funktion und ausgeführte Datenoperation sind beide autorisiert.
+K-063,"AI, Web, Mobile",Gedächtnisgrenzen,"Schreibrechte, Herkunft, Lebensdauer und Isolation von Kontext prüfen.","Gespeicherter Inhalt hat Herkunft, Löschpfad und klaren Mandantenbezug."
+K-064,"AI, Web, Mobile",Wissensabruf,"Index-ACLs, Abruffilter und synthetische mandantenspezifische Referenzen auswerten.",Nur berechtigte Dokumente erreichen die Modellanfrage.
+K-065,"AI, Web, Mobile",Schutzregeln,"Regelversion, freigegebene Regressionstest-Ergebnisse und Fehlerverhalten auswerten.",Für jede Schutzregel ist ein erwartetes Ergebnis mit Version hinterlegt.
+K-066,"AI, Web, Mobile",Trainings- und Feedbackdaten,"Provenienz, Annahmeregeln und Freigaben für Datenänderungen prüfen.",Datenänderungen sind rückverfolgbar und kontrolliert rücksetzbar.
+K-067,"AI, Web, Mobile",Auftragsbindung,Auftrags-ID und zulässige Aktionen gegen neutrale Szenarioereignisse vergleichen.,Eine Auftragsänderung braucht den zuständigen Nutzerkontext.
+K-068,"AI, Web, Mobile",Mehrstufige Aktionen,Simulierte Aktionskette mit synthetischen Bestätigungen und abgelaufenen Freigaben prüfen.,"Freigaben sind einmalig, zeitlich begrenzt und an den konkreten Auftrag gebunden."
+K-069,"AI, Web, Mobile",Agentenkommunikation,"Nachrichtenvertrag, Absenderbindung und Zustellprotokoll sichten.",Empfänger prüft Identität und Ursprung jeder relevanten Nachricht.
+K-070,"AI, Web, Mobile",Identität von Akteuren,"Identitätsquelle, Sitzungsbindung und Rollenwechsel prüfen.",Darstellungsname und interne autorisierte Identität sind getrennt verwaltet.
+K-071,"AI, Web, Mobile",Kosten und Quoten,Budgetlogik und Abschaltung mit synthetischen Verbrauchswerten prüfen.,Bei Budgetende stoppt die nächste kostenpflichtige Anfrage.
+K-072,"AI, Web, Mobile",Modell-Lieferkette,"Modellherkunft, Version, Adapter- und Paketbestand sowie Endpunkt-ACLs prüfen.",Modell und Komponenten sind versioniert und der Aufruf ist zugangsgeschützt.

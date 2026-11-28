@@ -1,0 +1,11 @@
+id,bericht,titel,schweregrad,zustand,kategorie,quelle,berichtstag,detailseite,evidenz
+T-1,WEB,Dokument eines anderen Mandanten über die ID abrufbar,Kritisch,Offen laut Quelle,K-001,Testbefunde.csv,01.01.2026,1,Testdaten
+T-2,WEB,Anmeldung ohne Begrenzung der Fehlversuche,Hoch,Offen laut Quelle,K-002,Testbefunde.csv,01.01.2026,2,Testdaten
+T-3,WEB,Sitzung bleibt nach der Abmeldung gültig,Hoch,Behoben laut Quelle,K-005,Testbefunde.csv,01.01.2026,3,Testdaten
+T-4,WEB,Suchfeld baut die Abfrage aus Text zusammen,Kritisch,Offen laut Quelle,K-008,Testbefunde.csv,01.01.2026,4,Testdaten
+T-5,WEB,Kommentar wird ungefiltert ausgegeben,Mittel,Zur Sichtung,K-010,Testbefunde.csv,01.01.2026,5,Testdaten
+T-6,WEB,Weiterleitung nach der Anmeldung nimmt fremde Ziele an,Niedrig,Offen laut Quelle,K-019,Testbefunde.csv,01.01.2026,6,Testdaten
+T-7,API,Export-Endpunkt prüft die Rolle nicht,Hoch,Offen laut Quelle,K-001,Testbefunde.csv,01.01.2026,7,Testdaten
+T-8,API,Veraltetes Transportprotokoll erlaubt,Mittel,Behoben laut Quelle,K-028,Testbefunde.csv,01.01.2026,8,Testdaten
+T-9,API,Fehlermeldung nennt interne Pfade,Hinweis,Zur Sichtung,,Testbefunde.csv,01.01.2026,9,Testdaten
+T-10,API,Liste ohne Obergrenze,Niedrig,Offen laut Quelle,,Testbefunde.csv,01.01.2026,10,Testdaten

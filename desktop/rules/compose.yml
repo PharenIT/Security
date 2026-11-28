@@ -1,0 +1,25 @@
+rules:
+  - id: pharen.compose.host-access
+    languages: [yaml]
+    paths:
+      include: ["*compose*.yml", "*compose*.yaml"]
+    pattern-either:
+      - pattern: "privileged: true"
+      - pattern: "network_mode: host"
+      - pattern: "pid: host"
+    message: Container läuft mit Rechten oder Namensräumen des Hosts. Auf die nötigen Rechte begrenzen.
+    severity: WARNING
+  - id: pharen.compose.docker-socket
+    languages: [yaml]
+    paths:
+      include: ["*compose*.yml", "*compose*.yaml"]
+    pattern-regex: /var/run/docker\.sock
+    message: Der Docker-Socket ist in den Container eingebunden. Wer den Container übernimmt, steuert den Host.
+    severity: ERROR
+  - id: pharen.compose.floating-image
+    languages: [yaml]
+    paths:
+      include: ["*compose*.yml", "*compose*.yaml"]
+    pattern-regex: image:\s*["']?[^\s"'#:]+(:latest)?["']?\s*$
+    message: Image ohne feste Version. Version oder Digest festlegen, damit jeder Start dasselbe Image nutzt.
+    severity: INFO

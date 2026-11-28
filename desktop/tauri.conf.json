@@ -1,0 +1,8 @@
+{
+  "productName":"Pharen Security",
+  "version":"0.1.0",
+  "identifier":"de.pharen.pruefwerk",
+  "build":{"frontendDist":"../dist"},
+  "app":{"withGlobalTauri":true,"windows":[{"title":"Pharen Security","width":1220,"height":825,"minWidth":780,"minHeight":550}],"security":{"csp":"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' data:; object-src 'none'; base-uri 'none'"}},
+  "bundle":{"active":true,"targets":"all","icon":["icons/icon.png","icons/icon.ico","icons/icon.icns"]}
+}

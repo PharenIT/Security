@@ -1,0 +1,11 @@
+[workspace]
+members = ["desktop"]
+resolver = "2"
+
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.release]
+strip = true
+opt-level = "s"

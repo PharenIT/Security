@@ -1,0 +1,38 @@
+rules:
+  - id: pharen.django.csrf-exempt
+    languages: [python]
+    pattern-either:
+      - pattern: |
+          @csrf_exempt
+          def $VIEW(...):
+              ...
+      - pattern: |
+          @$MOD.csrf_exempt
+          def $VIEW(...):
+              ...
+      - pattern: method_decorator(csrf_exempt, ...)
+      - pattern: csrf_exempt($VIEW)
+    message: View ist vom CSRF-Schutz ausgenommen. Prüfen, ob sie ohne Sitzungs-Cookie arbeitet oder anders gegen Fremdaufrufe geschützt ist.
+    severity: WARNING
+  - id: pharen.django.allow-any
+    languages: [python]
+    pattern-either:
+      - pattern: permission_classes = [..., AllowAny, ...]
+      - pattern: permission_classes = (..., AllowAny, ...)
+      - pattern: permission_classes([..., AllowAny, ...])
+      - pattern: permission_classes = [..., $MOD.AllowAny, ...]
+    message: Endpunkt ist ohne Anmeldung erreichbar. Prüfen, ob das beabsichtigt ist und welche Daten er ausgibt.
+    severity: INFO
+  - id: pharen.django.debug-enabled
+    languages: [python]
+    pattern: DEBUG = True
+    message: DEBUG ist fest eingeschaltet. Für Produktivsysteme aus der Umgebung lesen und standardmäßig ausschalten.
+    severity: WARNING
+  - id: pharen.django.allowed-hosts-wildcard
+    languages: [python]
+    pattern-either:
+      - pattern: ALLOWED_HOSTS = [..., "*", ...]
+      - pattern: CORS_ALLOW_ALL_ORIGINS = True
+      - pattern: CORS_ORIGIN_ALLOW_ALL = True
+    message: Hostliste oder CORS ist für alle Ursprünge geöffnet. Auf die eigenen Domains begrenzen.
+    severity: WARNING

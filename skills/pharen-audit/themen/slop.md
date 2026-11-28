@@ -1,0 +1,12 @@
+Geprüft wird die Qualität des Codes auf typische Spuren ungeprüft übernommenen, von KI erzeugten Codes (AI-Slop): Code, der plausibel aussieht, aber unnötig, doppelt, halb fertig oder falsch verdrahtet ist. Prüfe am Code, unabhängig vom Stack:
+- Toter und doppelter Code: nie aufgerufene Funktionen, Dateien und Endpunkte, dieselbe Logik mehrfach mit kleinen Abweichungen, neu geschriebene Helfer, die es im Projekt oder in der Standardbibliothek schon gibt.
+- Unnötige Abstraktion: Schnittstellen mit einer einzigen Umsetzung, Fabriken, Wrapper und Konfiguration ohne zweiten Anwendungsfall, Parameter und Optionen, die nie genutzt werden.
+- Halbfertiges: Platzhalter, TODO, Stubs, fest eingetragene Beispielwerte, auskommentierter Code, Funktionen, die Erfolg melden, ohne etwas zu tun.
+- Fehlerbehandlung: verschluckte Fehler, pauschales Abfangen aller Ausnahmen, Standardwerte statt Fehlern, Fehlermeldungen ohne Inhalt.
+- Erfundenes und Verwaistes: Aufrufe von Funktionen, Feldern oder Schnittstellen, die es nicht gibt, Abhängigkeiten, die eingetragen, aber nicht genutzt werden, oder genutzt, aber nicht eingetragen sind.
+- Uneinheitlichkeit: benachbarte Dateien, die dasselbe auf verschiedene Weise lösen, gemischte Namensgebung und Muster, zwei Bibliotheken für denselben Zweck.
+- Kommentare und Texte: Kommentare, die nur den Code wiederholen oder ihm widersprechen, Erklärtexte, die sich an den Leser einer Unterhaltung richten statt an den nächsten Entwickler.
+- Tests: Tests, die nichts prüfen, nur Mocks testen oder immer bestehen, und fehlende Tests dort, wo die Logik verzweigt.
+Belege jeden Befund mit Datei und Zeile; nenne bei doppeltem Code beide Stellen und bei totem Code, wie du festgestellt hast, dass ihn niemand aufruft. Fasse gleichartige Stellen zu einem Befund mit allen Orten zusammen. behebung sagt, was gelöscht, zusammengelegt oder fertiggestellt wird. schweregrad: Kritisch und Hoch, wenn die Stelle falsche Ergebnisse, Datenverlust oder verdeckte Fehler im Betrieb verursacht; Mittel bei spürbarem Wartungsaufwand; Niedrig bei reiner Unordnung.
+Abweichend vom Auftrag oben sind Endpunkte hier kein Thema: Schreibe keine ROUTE- und ENDPUNKT-Zeilen, endpunkte bleibt leer.
+Für die Einteilung in Bereiche: Pflicht sind alle von Hand gepflegten Quelldateien einschließlich der Tests und der Darstellung; nicht dazu gehören erzeugter Code, Migrationen, Übersetzungen und fremde Pakete.

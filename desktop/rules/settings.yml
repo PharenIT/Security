@@ -1,0 +1,26 @@
+rules:
+  - id: pharen.settings.secret-key-literal
+    languages: [python]
+    pattern: SECRET_KEY = "..."
+    message: SECRET_KEY steht fest im Code. Aus der Umgebung lesen und den bisherigen Schlüssel ersetzen.
+    severity: ERROR
+  - id: pharen.settings.cookie-protection
+    languages: [python]
+    pattern-either:
+      - pattern: SESSION_COOKIE_SECURE = False
+      - pattern: CSRF_COOKIE_SECURE = False
+      - pattern: SESSION_COOKIE_HTTPONLY = False
+    message: Sitzungs- oder CSRF-Cookie ist ohne Schutz gesetzt. Secure und HttpOnly für Produktivsysteme einschalten.
+    severity: WARNING
+  - id: pharen.settings.https-not-enforced
+    languages: [python]
+    pattern-either:
+      - pattern: SECURE_SSL_REDIRECT = False
+      - pattern: SECURE_HSTS_SECONDS = 0
+    message: HTTPS wird nicht erzwungen. Weiterleitung und HSTS für Produktivsysteme einschalten.
+    severity: INFO
+  - id: pharen.settings.password-validators
+    languages: [python]
+    pattern: AUTH_PASSWORD_VALIDATORS = []
+    message: Passwortregeln sind abgeschaltet. Die Standardprüfungen von Django wieder aufnehmen.
+    severity: WARNING

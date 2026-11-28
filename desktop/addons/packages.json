@@ -1,0 +1,86 @@
+{
+  "osv": {
+    "version": "2.7.1",
+    "apt": [],
+    "bin": "osv-scanner",
+    "assets": {
+      "arm64": [
+        "https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_arm64",
+        "983d22fbad9724514e3fcc6acc83b5fa64c5ffa6b0d9f510028f22c1b223ff81"
+      ],
+      "amd64": [
+        "https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_amd64",
+        "fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8"
+      ]
+    }
+  },
+  "bandit": {
+    "version": "1.9.4",
+    "apt": [],
+    "bin": "bandit"
+  },
+  "pip-audit": {
+    "version": "2.10.1",
+    "apt": [],
+    "bin": "pip-audit"
+  },
+  "shellcheck": {
+    "version": "Debian 13",
+    "apt": [
+      "shellcheck"
+    ],
+    "bin": "shellcheck"
+  },
+  "eslint-security": {
+    "version": "3.0.1",
+    "apt": [
+      "npm"
+    ],
+    "bin": "eslint"
+  },
+  "trivy": {
+    "version": "0.76.2",
+    "apt": [],
+    "bin": "trivy",
+    "assets": {
+      "arm64": [
+        "https://github.com/aquasecurity/trivy/releases/download/v0.76.2/trivy_0.76.2_Linux-ARM64.tar.gz",
+        "ab9d51f86e6a5fb936f605faff6b593ac51bc378fff4d3e8b9d58358b9c367c3"
+      ],
+      "amd64": [
+        "https://github.com/aquasecurity/trivy/releases/download/v0.76.2/trivy_0.76.2_Linux-64bit.tar.gz",
+        "bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf"
+      ]
+    }
+  },
+  "syft": {
+    "version": "1.57.2",
+    "apt": [],
+    "bin": "syft",
+    "assets": {
+      "arm64": [
+        "https://github.com/anchore/syft/releases/download/v1.57.2/syft_1.57.2_linux_arm64.tar.gz",
+        "8efe605309c98798e1ee0cffdcf8c05ca26819b4cd44c0b03650f1e963e9bdb6"
+      ],
+      "amd64": [
+        "https://github.com/anchore/syft/releases/download/v1.57.2/syft_1.57.2_linux_amd64.tar.gz",
+        "ad92bd3ec1b94a3df01d4d0aec199afa9c42b72e86da436ff5f837914d32706b"
+      ]
+    }
+  },
+  "grype": {
+    "version": "0.122.1",
+    "apt": [],
+    "bin": "grype",
+    "assets": {
+      "arm64": [
+        "https://github.com/anchore/grype/releases/download/v0.122.1/grype_0.122.1_linux_arm64.tar.gz",
+        "819e5be3d9516432fedb7b6b56df7306c3a16607606dfc05826eefbb00e471da"
+      ],
+      "amd64": [
+        "https://github.com/anchore/grype/releases/download/v0.122.1/grype_0.122.1_linux_amd64.tar.gz",
+        "f1ba7e2917ee1395618de20a98da0aa7c0fb1788927797651047c50502a37538"
+      ]
+    }
+  }
+}

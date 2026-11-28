@@ -1,0 +1,10 @@
+{
+  "name": "pharen-security",
+  "version": "0.1.0",
+  "description": "Read-only white-box audits of your own code: security, scalability, AI slop, reliability and data protection, plus Cloudflare's security-audit skill.",
+  "author": { "name": "Pharen" },
+  "homepage": "https://github.com/PharenIT/Security",
+  "repository": "https://github.com/PharenIT/Security",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "keywords": ["security", "audit", "pentest", "code-review", "owasp", "django", "vue", "scalability", "gdpr"]
+}

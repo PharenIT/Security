@@ -1,0 +1,276 @@
+{
+  "profiles": {
+    "Web-Code-Review": {
+      "description": "Prüft HTML-Ausgabe, Sitzungs-Cookies, TLS-Optionen und Zugangsdaten im Webprojekt.",
+      "skills": [
+        "semgrep.code",
+        "gitleaks.secrets"
+      ]
+    },
+    "Python-Review": {
+      "description": "Prüft Python-Quelltext mit den Sicherheitsregeln von Ruff und sucht nach eingecheckten Zugangsdaten.",
+      "skills": [
+        "ruff.security",
+        "gitleaks.secrets"
+      ]
+    },
+    "CI-Review": {
+      "description": "Prüft Workflow-Syntax, Ausdrücke, Berechtigungen und externe Actions.",
+      "skills": [
+        "actionlint.workflow",
+        "zizmor.workflow",
+        "semgrep.ci"
+      ]
+    },
+    "Container-Review": {
+      "description": "Prüft Dockerfiles auf unsichere Build-Anweisungen und riskante Standardwerte.",
+      "skills": [
+        "hadolint.docker"
+      ]
+    },
+    "Lieferketten-Review": {
+      "description": "Prüft Workflow-Abhängigkeiten, Berechtigungen und Build-Dateien.",
+      "skills": [
+        "semgrep.ci",
+        "zizmor.workflow",
+        "hadolint.docker"
+      ]
+    },
+    "Mobile und KI": {
+      "description": "Prüft Transportausnahmen in Mobile-Apps und Werkzeugfreigaben in KI-Manifesten.",
+      "skills": [
+        "mobile.cleartext",
+        "ai.tool_wildcard"
+      ]
+    }
+  },
+  "inputs": {
+    "secret.literal": "Quell- und Konfigurationsdateien",
+    "js.eval": "JavaScript, TypeScript und Vue",
+    "vue.html": "*.vue",
+    "quality.trailing": "Quell- und Konfigurationsdateien",
+    "mobile.cleartext": "AndroidManifest.xml oder Info.plist",
+    "inventory.cleartext": "inventory.json mit services",
+    "ai.tool_wildcard": "tool-manifest.json mit allowed_tools",
+    "semgrep.code": "*.js, *.ts, *.tsx, *.vue und Modulvarianten",
+    "semgrep.django": "*.py",
+    "semgrep.ci": ".github/workflows/*.yml oder *.yaml",
+    "semgrep.settings": "*.py",
+    "semgrep.drf": "*.py",
+    "semgrep.client": "*.js, *.ts, *.tsx und Modulvarianten",
+    "semgrep.compose": "compose-Dateien als *.yml oder *.yaml",
+    "zizmor.workflow": "GitHub-Workflows und action.yml",
+    "gitleaks.secrets": "Lokale Textdateien",
+    "ruff.security": "*.py oder *.pyi",
+    "hadolint.docker": "Dockerfile, Containerfile und Varianten",
+    "actionlint.workflow": ".github/workflows/*.yml oder *.yaml",
+    "ruff.crypto": "*.py oder *.pyi",
+    "ruff.tls": "*.py oder *.pyi",
+    "ruff.deserialize": "*.py oder *.pyi",
+    "ruff.process": "*.py oder *.pyi",
+    "ruff.sql": "*.py oder *.pyi",
+    "ruff.django": "*.py oder *.pyi",
+    "ast.structure": "JavaScript, TypeScript, Vue, Python",
+    "oss.osv": "Lockfiles",
+    "oss.bandit": "Python",
+    "oss.pip-audit": "requirements.txt mit festen Paketversionen",
+    "oss.shellcheck": "Shell-Skripte",
+    "oss.eslint-security": "JavaScript",
+    "oss.trivy": "Lockfiles und Infrastruktur",
+    "oss.syft": "Paketinventar als CycloneDX-SBOM",
+    "oss.grype": "Paketinventare und Lockfiles"
+  },
+  "sources": {
+    "Semgrep": "https://github.com/semgrep/semgrep",
+    "Gitleaks": "https://github.com/gitleaks/gitleaks",
+    "Ruff": "https://docs.astral.sh/ruff/rules/",
+    "zizmor": "https://github.com/zizmorcore/zizmor",
+    "Hadolint": "https://github.com/hadolint/hadolint",
+    "actionlint": "https://github.com/rhysd/actionlint",
+    "ast-grep": "https://ast-grep.github.io/guide/pattern-syntax.html"
+  },
+  "tools": [
+    {
+      "name": "OSV-Scanner",
+      "area": "Abhängigkeiten",
+      "description": "Paketversionen in Lockfiles mit OSV-Advisories abgleichen.",
+      "url": "https://github.com/google/osv-scanner",
+      "id": "osv",
+      "version": "2.7.1",
+      "input": "Lockfiles",
+      "files": [
+        "package-lock.json",
+        "pnpm-lock.yaml",
+        "yarn.lock",
+        "poetry.lock",
+        "uv.lock"
+      ],
+      "online": true
+    },
+    {
+      "name": "Bandit",
+      "area": "Python",
+      "description": "Python-Syntaxbäume mit Sicherheitsprüfungen auswerten.",
+      "url": "https://github.com/PyCQA/bandit",
+      "id": "bandit",
+      "version": "1.9.4",
+      "input": "Python",
+      "files": [
+        ".py"
+      ],
+      "online": false
+    },
+    {
+      "name": "pip-audit",
+      "area": "Python",
+      "description": "Veröffentlichte Paketversionen gegen bekannte Advisories prüfen.",
+      "url": "https://github.com/pypa/pip-audit",
+      "id": "pip-audit",
+      "version": "2.10.1",
+      "input": "requirements.txt mit festen Paketversionen",
+      "files": [
+        "requirements.txt"
+      ],
+      "online": true
+    },
+    {
+      "name": "ShellCheck",
+      "area": "Shell",
+      "description": "Shell-Skripte auf fehlerhafte Expansion, Quoting und typische Skriptfehler prüfen.",
+      "url": "https://github.com/koalaman/shellcheck",
+      "id": "shellcheck",
+      "version": "Debian 13",
+      "input": "Shell-Skripte",
+      "files": [
+        ".sh",
+        ".bash",
+        ".ksh"
+      ],
+      "online": false
+    },
+    {
+      "name": "eslint-plugin-security",
+      "area": "JavaScript",
+      "description": "Sicherheitsrelevante Node.js-Codepfade zur manuellen Prüfung markieren.",
+      "url": "https://github.com/eslint-community/eslint-plugin-security",
+      "id": "eslint-security",
+      "version": "3.0.1",
+      "input": "JavaScript",
+      "files": [
+        ".js",
+        ".cjs",
+        ".mjs"
+      ],
+      "online": false
+    },
+    {
+      "name": "Trivy",
+      "area": "Container",
+      "description": "Lockfiles und Infrastrukturdateien auf bekannte Schwachstellen und Fehlkonfigurationen prüfen.",
+      "url": "https://github.com/aquasecurity/trivy",
+      "id": "trivy",
+      "version": "0.76.2",
+      "input": "Lockfiles und Infrastruktur",
+      "files": [
+        "package-lock.json",
+        "pnpm-lock.yaml",
+        "yarn.lock",
+        "poetry.lock",
+        "uv.lock",
+        "requirements.txt",
+        "Dockerfile",
+        ".yaml",
+        ".yml"
+      ],
+      "online": true
+    },
+    {
+      "name": "Syft",
+      "area": "Lieferkette",
+      "description": "Aus Projektdateien ein exportierbares Softwareinventar im CycloneDX-Format erstellen.",
+      "url": "https://github.com/anchore/syft",
+      "id": "syft",
+      "version": "1.57.2",
+      "input": "Paketinventar als CycloneDX-SBOM",
+      "files": [
+        "package.json",
+        "package-lock.json",
+        "yarn.lock",
+        "pnpm-lock.yaml",
+        "poetry.lock",
+        "uv.lock",
+        "requirements.txt"
+      ],
+      "online": false
+    },
+    {
+      "name": "Grype",
+      "area": "Lieferkette",
+      "description": "Paketversionen in CycloneDX-Dateien oder im Projektordner mit der Grype-Datenbank abgleichen.",
+      "url": "https://github.com/anchore/grype",
+      "id": "grype",
+      "version": "0.122.1",
+      "input": "Paketinventare und Lockfiles",
+      "files": [
+        "package-lock.json",
+        "pnpm-lock.yaml",
+        "yarn.lock",
+        "poetry.lock",
+        "uv.lock",
+        "requirements.txt",
+        ".cdx.json"
+      ],
+      "online": true
+    }
+  ],
+  "guides": [
+    {
+      "name": "Differential Review",
+      "area": "Trail of Bits",
+      "description": "Änderungen und Git-Historie lesen und für den Patch betroffene Sicherheitsannahmen dokumentieren.",
+      "url": "https://github.com/trailofbits/skills/tree/main/plugins/differential-review"
+    },
+    {
+      "name": "Insecure Defaults",
+      "area": "Trail of Bits",
+      "description": "Startkonfiguration und Fehlerpfade auf unsichere Standardwerte prüfen.",
+      "url": "https://github.com/trailofbits/skills/tree/main/plugins/insecure-defaults"
+    },
+    {
+      "name": "Sharp Edges",
+      "area": "Trail of Bits",
+      "description": "APIs identifizieren, bei denen ein naheliegender Aufruf Schutzfunktionen deaktiviert.",
+      "url": "https://github.com/trailofbits/skills/tree/main/plugins/sharp-edges"
+    },
+    {
+      "name": "Supply Chain Risk Auditor",
+      "area": "Trail of Bits",
+      "description": "Herkunft, Wartung und Installationsverhalten verwendeter Pakete bewerten.",
+      "url": "https://github.com/trailofbits/skills/tree/main/plugins/supply-chain-risk-auditor"
+    },
+    {
+      "name": "Agentic Actions Auditor",
+      "area": "Trail of Bits",
+      "description": "Vertrauensgrenzen und Berechtigungen von KI-gestützten CI-Workflows prüfen.",
+      "url": "https://github.com/trailofbits/skills/tree/main/plugins/agentic-actions-auditor"
+    },
+    {
+      "name": "Static Analysis",
+      "area": "Trail of Bits",
+      "description": "Statische Analyse konfigurieren und SARIF-Befunde sichten.",
+      "url": "https://github.com/trailofbits/skills/tree/main/plugins/static-analysis"
+    },
+    {
+      "name": "False Positive Check",
+      "area": "Trail of Bits",
+      "description": "Für einen Befund Gegenbelege suchen und die Entscheidung dokumentieren.",
+      "url": "https://github.com/trailofbits/skills/tree/main/plugins/fp-check"
+    },
+    {
+      "name": "CVSS Scoring",
+      "area": "Trail of Bits",
+      "description": "Bestätigte Befunde nach CVSS bewerten und die gewählten Metriken begründen.",
+      "url": "https://github.com/trailofbits/skills/tree/main/plugins/cvss-scoring"
+    }
+  ]
+}
