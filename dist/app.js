@@ -508,7 +508,7 @@ function render(){
    folderLine()+
    (data.agents.length?'<div class="records">'+data.agents.map(a=>'<div class="record" data-key="'+a.id+'">'+icon("agents")+'<div class="grow"><button class="text-link" data-agent="'+a.id+'">'+safe(a.name)+'</button><small>'+safe(a.skills.map(skillName).join(" · "))+'</small>'+(a.last_run?'<small>'+safe(date(a.last_run))+' · '+a.hits+' Treffer</small>':'')+'</div><button data-run="'+a.id+'">Lokal prüfen</button></div>').join("")+'</div>':"");
   content.insertAdjacentHTML("beforeend",'<h2 class="section-title">Vordefinierte Agents</h2><div class="tool-grid">'+Object.entries(data.catalog.profiles).map(([name,profile])=>
-   '<section class="tool-card"><div class="tool-title">'+icon("agents")+'<h2>'+safe(name)+'</h2></div><p>'+safe(profile.description)+'</p><details><summary>'+profile.skills.length+' Skills</summary><p>'+safe(profile.skills.map(skillName).join(" · "))+'</p></details>'+runHistory("profile:"+name)+'<div class="tools">'+runButton("profile:"+name)+'<button data-template="'+safe(name)+'">Anpassen</button></div></section>').join("")+'</div>');
+   '<section class="tool-card"><div class="tool-title">'+icon("agents")+'<h2>'+safe(name)+'</h2></div><p>'+safe(profile.description)+'</p><details><summary>'+count(profile.skills.length,"Skill","Skills")+'</summary><p>'+safe(profile.skills.map(skillName).join(" · "))+'</p></details>'+runHistory("profile:"+name)+'<div class="tools">'+runButton("profile:"+name)+'<button data-template="'+safe(name)+'">Anpassen</button></div></section>').join("")+'</div>');
  }else if(page==="scans"&&data.scans.some(s=>s.id===view?.scan)){
   content.innerHTML=scanPage(data.scans.find(s=>s.id===view.scan));
  }else if(page==="scans"){
@@ -612,7 +612,7 @@ function scanForm(s,d){
   field("Modell",'<select name="model"></select>')+
   field("Tiefe",'<select name="depth">'+opt("","Standard")+opt("deep","Deep Scan")+'</select>')+
   field("Gleichzeitig",'<select name="team">'+[1,3,6,10].map(n=>opt(n,count(n,"Bereich","Bereiche"))).join("")+'</select>')+'<p class="note" id="kind-note"></p>'+
-  (data.agents.length?'<fieldset class="selection"><legend>Agents</legend>'+data.agents.map(a=>'<label><input type="checkbox" name="agents" value="'+a.id+'" '+(!s||s.agents.includes(a.id)?"checked":"")+'>'+safe(a.name)+'<small>'+a.skills.length+' Skills</small></label>').join("")+'</fieldset>':'')+
+  (data.agents.length?'<fieldset class="selection"><legend>Agents</legend>'+data.agents.map(a=>'<label><input type="checkbox" name="agents" value="'+a.id+'" '+(!s||s.agents.includes(a.id)?"checked":"")+'>'+safe(a.name)+'<small>'+count(a.skills.length,"Skill","Skills")+'</small></label>').join("")+'</fieldset>':'')+
   '<button type="button" class="add" data-act="agentFromScan">'+icon("create")+'Neuer Agent</button>'+
   field("Rhythmus",'<select name="rhythm">'+opt("","Manuell")+opt("week","Wöchentlich")+opt("day","Täglich")+'</select>')+
   '<div class="pair">'+field("Wochentag",'<select name="weekday">'+weekdays.map((d,i)=>opt(i+1,d)).join("")+'</select>')+field("Uhrzeit",'<input name="at" type="time" required>')+'</div>',s?"Speichern":"Anlegen");
