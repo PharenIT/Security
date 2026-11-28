@@ -101,6 +101,12 @@ Use it only on code you own or are authorised to review.
 
 ## Development
 
+The tests use the bundled scanners. Fetch them once; the build script above does the same.
+
+```bash
+python3 scripts/prepare-scanners.py macos
+```
+
 ```bash
 cargo test --locked -p pharen-security
 ```

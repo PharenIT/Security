@@ -42,7 +42,7 @@ for url, digest, binary in artifacts[platform]:
             path = Path(tmp) / "archive"
             subprocess.run(["curl", "--proto", "=https", "--proto-redir", "=https", "-fsSL", "--retry", "2", "--max-time", "120", "-o", path, url], check=True)
             if sha256(path.read_bytes()).hexdigest() != digest:
-                raise ValueError("Prüfsumme stimmt nicht: "+archive.name)
+                raise ValueError("Checksum mismatch: "+archive.name)
             path.replace(archive)
     if "--fetch-only" in sys.argv or binary == "VC_redist.x64.exe": continue
     source_license = Path(__file__).resolve().parents[1] / "packaging/licenses" / (binary.split(".")[0] + "-LICENSE.txt")
@@ -75,4 +75,4 @@ for url, digest, binary in artifacts[platform]:
                 shutil.copyfileobj(src, dst)
             if leaf == binary: output.chmod(0o755)
         if not (found_binary and found_license):
-            raise ValueError("Unvollständiges Paket: "+archive.name)
+            raise ValueError("Incomplete archive: "+archive.name)

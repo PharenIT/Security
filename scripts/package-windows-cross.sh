@@ -1,8 +1,8 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
-: "${MINGW_ROOT:?Pfad zum offiziellen LLVM-MinGW-Verzeichnis setzen}"
-: "${NSIS_ROOT:?Pfad zum makensis-Verzeichnis mit bin und share setzen}"
+: "${MINGW_ROOT:?set to the official LLVM-MinGW directory}"
+: "${NSIS_ROOT:?set to the NSIS directory that holds bin and share}"
 export PATH="$MINGW_ROOT/bin:$PATH"
 export CARGO_TARGET_X86_64_PC_WINDOWS_GNULLVM_LINKER=x86_64-w64-mingw32-clang
 export CC_x86_64_pc_windows_gnullvm=x86_64-w64-mingw32-clang
