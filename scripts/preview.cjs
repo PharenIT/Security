@@ -1,7 +1,7 @@
 // UI-Vorschau im Browser: `node scripts/preview.cjs`, dann http://localhost:4173
 // Liefert dist/ aus und ersetzt das Tauri-Backend durch Testdaten. `?leer` zeigt den leeren Start.
 // Der Bericht-Leser zeigt target/bericht.html, wenn der Test sie geschrieben hat:
-// PRUEFWERK_BERICHT=$PWD/target/bericht.html cargo test -p pruefwerk pentest
+// PHAREN_REPORT=$PWD/target/bericht.html cargo test -p pharen-security pentest
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");

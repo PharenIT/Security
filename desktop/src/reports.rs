@@ -9,7 +9,7 @@ fn escape(s: &str) -> String {
         .replace('"', "&quot;")
 }
 const LEVELS: [&str; 4] = ["Kritisch", "Hoch", "Mittel", "Niedrig"];
-const STYLE: &str = include_str!("pentest-bericht.css");
+const STYLE: &str = include_str!("pentest-report.css");
 fn texts(v: &Value) -> impl Iterator<Item = &str> {
     v.as_array().into_iter().flatten().filter_map(Value::as_str)
 }

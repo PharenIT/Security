@@ -16,7 +16,7 @@ Function .onInit
 FunctionEnd
 Section
  SetOutPath "$INSTDIR"
- File "..\bundles\windows\pruefwerk.exe"
+ File "..\bundles\windows\pharen-security.exe"
  File "..\bundles\windows\WebView2Loader.dll"
  File "..\bundles\windows\libunwind.dll"
  SetOutPath "$INSTDIR\scanners"
@@ -31,7 +31,8 @@ Section
  WriteUninstaller "$INSTDIR\Uninstall.exe"
  Delete "$SMPROGRAMS\Prüfwerk.lnk"
  Delete "$SMPROGRAMS\Fair and Security.lnk"
- CreateShortCut "$SMPROGRAMS\Pharen Security.lnk" "$INSTDIR\pruefwerk.exe"
+ Delete "$INSTDIR\pruefwerk.exe"
+ CreateShortCut "$SMPROGRAMS\Pharen Security.lnk" "$INSTDIR\pharen-security.exe"
  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Pruefwerk" "DisplayName" "Pharen Security"
  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Pruefwerk" "InstallLocation" "$INSTDIR"
  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Pruefwerk" "DisplayVersion" "0.1.0"
@@ -39,7 +40,7 @@ Section
 SectionEnd
 Section "Uninstall"
  Delete "$SMPROGRAMS\Pharen Security.lnk"
- Delete "$INSTDIR\pruefwerk.exe"
+ Delete "$INSTDIR\pharen-security.exe"
  Delete "$INSTDIR\WebView2Loader.dll"
  Delete "$INSTDIR\libunwind.dll"
  Delete "$INSTDIR\Uninstall.exe"

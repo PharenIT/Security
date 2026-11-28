@@ -2,13 +2,13 @@
 set -eu
 cd "$(dirname "$0")/.."
 python3 scripts/prepare-scanners.py macos
-cargo build --locked --release -p pruefwerk
-dest=${PRUEFWERK_BUNDLE_DIR:-bundles}
+cargo build --locked --release -p pharen-security
+dest=${PHAREN_BUNDLE_DIR:-bundles}
 app="$dest/Pharen Security.app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp packaging/Info.plist "$app/Contents/Info.plist"
 cp desktop/icons/icon.icns "$app/Contents/Resources/icon.icns"
-cp target/release/pruefwerk "$app/Contents/MacOS/Pharen Security"
+cp target/release/pharen-security "$app/Contents/MacOS/Pharen Security"
 mkdir -p "$app/Contents/Helpers" "$app/Contents/Resources/Licenses"
 cp tools/scanners/macos/*-LICENSE.txt "$app/Contents/Resources/Licenses/"
 mkdir -p "$app/Contents/Frameworks"

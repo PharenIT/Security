@@ -24,16 +24,16 @@ The review brief that the Pharen Security desktop app runs, usable on its own in
 
    | Topic | Brief |
    | --- | --- |
-   | Security | [AUFTRAG.md](AUFTRAG.md) alone |
-   | Scalability | [themen/skalierung.md](themen/skalierung.md) |
-   | AI slop | [themen/slop.md](themen/slop.md) |
-   | Reliability | [themen/zuverlaessigkeit.md](themen/zuverlaessigkeit.md) |
-   | Data protection | [themen/datenschutz.md](themen/datenschutz.md) |
+   | Security | [BRIEF.md](BRIEF.md) alone |
+   | Scalability | [topics/scalability.md](topics/scalability.md) |
+   | AI slop | [topics/slop.md](topics/slop.md) |
+   | Reliability | [topics/reliability.md](topics/reliability.md) |
+   | Data protection | [topics/data-protection.md](topics/data-protection.md) |
 
-2. Read [AUFTRAG.md](AUFTRAG.md) completely. It sets the procedure, the plan and the fields of the result.
+2. Read [BRIEF.md](BRIEF.md) completely. It sets the procedure, the plan and the fields of the result.
 3. For a topic other than security, read its brief as well. The topic then replaces security as the subject: findings, plan and coverage are about that topic, and CVSS is left out.
 4. Work through the plan to the end. In a large repository, split the work into areas (apps, packages, services) and review them one after another.
-5. Write the result as a Markdown report with the fields AUFTRAG.md lists under "Ergebnis": summary, three improvements, conclusion, scope, endpoint inventory, coverage, findings.
+5. Write the result as a Markdown report with the fields BRIEF.md lists under "Ergebnis": summary, three improvements, conclusion, scope, endpoint inventory, coverage, findings.
 
 The briefs are written in German. Write the report in the language the user writes in.
 

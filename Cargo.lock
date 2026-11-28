@@ -3027,7 +3027,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "pruefwerk"
+name = "pharen-security"
 version = "0.1.0"
 dependencies = [
  "anyhow",

@@ -1299,8 +1299,8 @@ cat "$d/antwort-$n.json" 2>/dev/null || cat "$d/antwort.json"
         execute(&mut c, 1, Cmd::Finding { key: key.clone() }).unwrap(),
         report["pentest"]["befunde"][1]
     );
-    // Manual look at the layout: PRUEFWERK_BERICHT=/tmp/bericht.html writes the page, its PDF and the same findings as a plain report.
-    if let Ok(p) = std::env::var("PRUEFWERK_BERICHT") {
+    // Manual look at the layout: PHAREN_REPORT=/tmp/bericht.html writes the page, its PDF and the same findings as a plain report.
+    if let Ok(p) = std::env::var("PHAREN_REPORT") {
         fs::write(&p, &page).unwrap();
         fs::write(format!("{p}.pdf"), reports::print(&page).unwrap()).unwrap();
         let mut plain = report.clone();
@@ -1861,13 +1861,13 @@ fn codex_failures_are_read_from_its_stream() {
         None
     );
 }
-// PRUEFWERK_PENTEST_ROOT=<repo> PRUEFWERK_BERICHT=<file>.html [PRUEFWERK_PENTEST_NAME=<project>]
+// PHAREN_PENTEST_ROOT=<repo> PHAREN_REPORT=<file>.html [PHAREN_PENTEST_NAME=<project>]
 #[test]
-#[ignore = "runs a real read-only review with Codex on PRUEFWERK_PENTEST_ROOT"]
+#[ignore = "runs a real read-only review with Codex on PHAREN_PENTEST_ROOT"]
 fn pentest_with_the_real_codex() {
     let mut c = setup();
-    let root = std::env::var("PRUEFWERK_PENTEST_ROOT").unwrap();
-    let name = std::env::var("PRUEFWERK_PENTEST_NAME").unwrap_or_else(|_| "Test".into());
+    let root = std::env::var("PHAREN_PENTEST_ROOT").unwrap();
+    let name = std::env::var("PHAREN_PENTEST_NAME").unwrap_or_else(|_| "Test".into());
     c.execute(
         "UPDATE projects SET name=?,root=?,provider='Codex' WHERE id=1",
         [&name, &root],
@@ -1892,7 +1892,7 @@ fn pentest_with_the_real_codex() {
         println!("{} · {} · {}", f["id"], f["schweregrad"], f["titel"]);
     }
     let page = reports::html(&report);
-    let p = std::env::var("PRUEFWERK_BERICHT").unwrap();
+    let p = std::env::var("PHAREN_REPORT").unwrap();
     fs::write(&p, &page).unwrap();
     fs::write(format!("{p}.pdf"), reports::print(&page).unwrap()).unwrap();
 }

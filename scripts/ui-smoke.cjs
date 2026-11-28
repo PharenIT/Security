@@ -14,7 +14,7 @@ const { chromium } = require("playwright");
     const dist = path.resolve(__dirname, "../dist");
     // The page is served under the content policy of the app, so the report frame is tested as the app loads it.
     const csp = require("../desktop/tauri.conf.json").app.security.csp;
-    await page.route("http://pruefwerk.test/**", async route => {
+    await page.route("http://pharen-security.test/**", async route => {
       const name = new URL(route.request().url()).pathname.slice(1) || "index.html";
       const mime = { ".html":"text/html", ".js":"text/javascript", ".css":"text/css", ".svg":"image/svg+xml" };
       if (!mime[path.extname(name)]) return route.abort();
@@ -91,7 +91,7 @@ const { chromium } = require("playwright");
         throw Error(c.action);
       }}};
     },JSON.parse(await fs.readFile(path.join(__dirname,"../data/security-catalog.json"),"utf8")));
-    await page.goto("http://pruefwerk.test/");
+    await page.goto("http://pharen-security.test/");
     const click=async name=>page.getByRole("button",{name,exact:true}).click();
     const nav=name=>page.locator('aside').getByRole("button",{name,exact:true}).click();
     // Agents, skills, tools and traffic are reached through Einstellungen.

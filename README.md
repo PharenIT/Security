@@ -102,7 +102,7 @@ Use it only on code you own or are authorised to review.
 ## Development
 
 ```bash
-cargo test --locked -p pruefwerk
+cargo test --locked -p pharen-security
 ```
 
 ```bash

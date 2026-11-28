@@ -9,8 +9,8 @@ use std::{path::Path, sync::LazyLock};
 
 #[cfg(test)]
 #[cfg(test)]
-pub const DEMO: &[u8] = include_bytes!("../../data/Testbefunde.csv");
-const CATALOG: &[u8] = include_bytes!("../../data/Pruefkatalog.csv");
+pub const DEMO: &[u8] = include_bytes!("../../data/demo-findings.csv");
+const CATALOG: &[u8] = include_bytes!("../../data/check-catalog.csv");
 pub fn now() -> String {
     Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Secs, true)
 }

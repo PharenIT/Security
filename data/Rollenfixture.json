@@ -1,5 +1,0 @@
-[
- {"role":"Mandant A","revision":"fixture-v1","login_status":200,"http_only":true,"allowed_documents":["A1"],"returned_documents":["A1"],"tool_budget":1,"tool_calls":1},
- {"role":"Mandant B","revision":"fixture-v1","login_status":200,"http_only":true,"allowed_documents":["B1"],"returned_documents":["B1"],"tool_budget":1,"tool_calls":0},
- {"role":"Abgelaufene Sitzung","revision":"fixture-v1","login_status":401,"http_only":null,"allowed_documents":[],"returned_documents":[],"tool_budget":0,"tool_calls":0}
-]

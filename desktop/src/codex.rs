@@ -77,7 +77,7 @@ pub fn account(login: bool) -> Result<String> {
     };
     let result = (|| -> Result<String> {
         send(
-            json!({"id":1,"method":"initialize","params":{"clientInfo":{"name":"pruefwerk","version":"0.1.0"},"capabilities":{}}}),
+            json!({"id":1,"method":"initialize","params":{"clientInfo":{"name":"pharen-security","version":"0.1.0"},"capabilities":{}}}),
         )?;
         response(1)?;
         send(json!({"method":"initialized"}))?;
