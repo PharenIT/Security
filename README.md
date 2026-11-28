@@ -2,7 +2,7 @@
 
 **AI security audits and white-box pentests for your own code – as a native desktop app, a Claude Code plugin and agent skills for Codex.**
 
-[Deutsch](README.de.md) · [Website](https://pharenit.github.io/Security/) · Free for private use, €100 one-time for business · by [Pharen](https://pharen.de)
+[Deutsch](README.de.md) · [Website](https://pharenit.github.io/Security/) · by [Pharen](https://pharen.de)
 
 Pharen Security reads your repository, never changes it, and hands you a report your developers and your management can both act on: every endpoint, every finding with file and line, and the steps to verify and fix it. It runs on the AI subscription you already have (Claude Code or Codex): no API keys, and no additional service that receives your code.
 
