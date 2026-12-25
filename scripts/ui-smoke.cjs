@@ -7,7 +7,7 @@ const { chromium } = require("playwright");
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
   try {
-    const page = await browser.newPage({ viewport: { width: 780, height: 550 } });
+    const page = await browser.newPage({ viewport: { width: 1000, height: 650 } });
     page.setDefaultTimeout(8000);
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
@@ -97,6 +97,8 @@ const { chromium } = require("playwright");
     // Agents, skills, tools and traffic are reached through Einstellungen.
     const part=async key=>{await nav("Einstellungen");await page.locator('#content [data-page="'+key+'"]').click()};
     const content=page.locator("#content");
+    // The rarer actions of a page wait behind "Mehr".
+    const more=async name=>{await content.locator(".more>summary").click();await content.locator(".more-menu").getByRole("button",{name,exact:true}).click()};
     const sheet=page.locator("#sheet");
     assert.equal(await page.title(),"Pharen Security");
     await page.waitForFunction(()=>document.querySelector("img.mark")?.naturalWidth>0);
@@ -144,8 +146,8 @@ const { chromium } = require("playwright");
     await click("Starten");await page.getByText(/· 3 Treffer$/).first().waitFor();
     await click("Woche");await content.locator(".scan-page").getByText(/^Zuletzt .* · 3 Treffer$/).waitFor();
     // A check is copied into the form of a new one, under a name that is still free.
-    await click("Klonen");assert.equal(await sheet.getByLabel("Name",{exact:true}).inputValue(),"Woche Kopie");await page.keyboard.press("Escape");
-    await click("Bearbeiten");assert.equal(await sheet.getByLabel("Name",{exact:true}).inputValue(),"Woche");
+    await more("Klonen");assert.equal(await sheet.getByLabel("Name",{exact:true}).inputValue(),"Woche Kopie");await page.keyboard.press("Escape");
+    await more("Bearbeiten");assert.equal(await sheet.getByLabel("Name",{exact:true}).inputValue(),"Woche");
     await click("Löschen");assert.equal(await page.locator("#content .scan-page").count(),1);
     await click("Wirklich löschen?");await page.getByText("Noch keine Prüfungen",{exact:true}).waitFor();
     // Pentest: needs Claude Code or Codex, no agents, and runs in the background.
@@ -160,7 +162,7 @@ const { chromium } = require("playwright");
     await click("KI-Zugang einrichten");await page.locator("#modal").waitFor({state:"hidden"});
     assert(await content.getByLabel("Claude Code · Setup-Token").isVisible());assert.equal(await content.getByText(/Offline|API-Key|Anbieter/).count(),0);
     // A model is added once and removed with its chip; every check offers the saved ones of its program.
-    await content.getByLabel("Modellname").fill("haiku");await click("Hinzufügen");await content.getByRole("button",{name:"haiku entfernen"}).click();
+    await content.locator("#models>summary").click();await content.getByLabel("Modellname").fill("haiku");await click("Hinzufügen");await content.getByRole("button",{name:"haiku entfernen"}).click();
     await content.getByText("Nur Standard").first().waitFor();assert.equal(await content.locator(".model-line button").count(),0);
     await content.getByLabel("Modellname").fill("opus");await click("Hinzufügen");await content.getByRole("button",{name:"opus entfernen"}).waitFor();
     // Each client says whether it is connected; signing in to Codex turns its row over.
@@ -173,12 +175,12 @@ const { chromium } = require("playwright");
     await page.locator("#message").getByRole("button",{name:"Schließen"}).click();
     // The stand-in only knows the Codex login: a pentest set to Claude Code is refused, set to Codex it runs.
     await nav("Prüfungen");await click("Prüfung anlegen");await sheet.getByLabel("Name",{exact:true}).fill("Pentest");
-    await sheet.getByRole("button",{name:/^Modell: Standard/}).click();await page.getByRole("option",{name:"opus",exact:true}).click();
+    await sheet.locator("#scan-more>summary").click();await sheet.getByRole("button",{name:/^Modell: Standard/}).click();await page.getByRole("option",{name:"opus",exact:true}).click();
     await sheet.locator('input[name="agents"]').uncheck();await click("Anlegen");
     await content.getByText("Pentest · Claude Code · opus",{exact:true}).waitFor();
     await click("Starten");await page.locator("#message.bad").getByText("Claude Code ist nicht angemeldet",{exact:true}).waitFor();
     await page.locator("#message").getByRole("button",{name:"Schließen"}).click();
-    await click("Pentest");await click("Bearbeiten");await sheet.getByRole("button",{name:/^Durchführung: Claude Code/}).click();await page.getByRole("option",{name:"Codex",exact:true}).click();
+    await click("Pentest");await more("Bearbeiten");await sheet.getByRole("button",{name:/^Durchführung: Claude Code/}).click();await page.getByRole("option",{name:"Codex",exact:true}).click();
     // A topic is a choice of the kind; the form says what it looks for.
     await sheet.getByRole("button",{name:/^Art: Pentest/}).click();await page.getByRole("option",{name:"Skalierung",exact:true}).click();
     await sheet.getByText(/Sucht Engpässe bei vielen Nutzern/).waitFor();
@@ -211,7 +213,7 @@ const { chromium } = require("playwright");
     await tab("Endpunkte");assert.equal(await shown("points").locator("tbody tr").count(),2);
     await live.locator("#point-search").fill("orders");
     assert.match(await shown("points").locator("tbody tr").textContent(),/^GET \/orders.*BefundKritisch$/);
-    await tab("Karte");await shown("map").locator(".matrix").waitFor();assert.equal(await shown("map").locator(".t-map [data-look]").count(),2);
+    await shown("map").locator(".matrix").waitFor();assert.equal(await shown("map").locator(".t-map [data-look]").count(),2);
     // The fixed OWASP list says per point what the code showed and what only a running system can.
     await tab("Abdeckung");assert.equal(await live.locator(".scope code").textContent(),"app.py");assert.equal(await live.locator(".cover li").textContent(),"Sitzungen");
     await live.getByText("1 von 2 am Code geprüft · 1 nur live prüfbar",{exact:true}).waitFor();
@@ -225,29 +227,29 @@ const { chromium } = require("playwright");
     await click("Abbrechen");await page.getByText("Pentest abgebrochen",{exact:true}).waitFor();
     await live.getByRole("button",{name:"Starten",exact:true}).waitFor();
     // A run that failed keeps its finished areas: it goes on, starts over, or reports what it has so far.
-    await click("Starten");await live.getByRole("button",{name:"Neu starten",exact:true}).waitFor();
+    await click("Starten");await live.getByRole("button",{name:"Fortsetzen",exact:true}).waitFor();assert.equal(await live.locator(".more-menu [data-fresh]").count(),1);
     await live.getByText(/^Unterbrochen nach 1 von 2 Bereichen\./).waitFor();
-    await click("Zwischenbericht");await page.getByText("Pentest · Zwischenbericht · 0 Befunde",{exact:true}).waitFor();
+    await more("Zwischenbericht");await page.getByText("Pentest · Zwischenbericht · 0 Befunde",{exact:true}).waitFor();
     await tab("Berichte");assert.equal(await live.locator(".t-reports tbody tr").first().locator("td").nth(1).textContent(),"Zwischenbericht");
     await click("Fortsetzen");await page.getByText("Pentest wird fortgesetzt",{exact:true}).waitFor();
     // A run that goes on counts on from the time it had.
     await live.locator("[data-since]").filter({hasText:/^01:\d\d$/}).first().waitFor();
     await click("Abbrechen");await page.getByText("Pentest abgebrochen",{exact:true}).waitFor();
     await live.getByRole("button",{name:"Starten",exact:true}).waitFor();
-    await click("Klonen");assert.equal(await sheet.getByLabel("Name",{exact:true}).inputValue(),"Pentest Kopie");await page.keyboard.press("Escape");
-    await click("Bearbeiten");await click("Löschen");await click("Wirklich löschen?");await page.getByText("Noch keine Prüfungen",{exact:true}).waitFor();
+    await more("Klonen");assert.equal(await sheet.getByLabel("Name",{exact:true}).inputValue(),"Pentest Kopie");await page.keyboard.press("Escape");
+    await more("Bearbeiten");await click("Löschen");await click("Wirklich löschen?");await page.getByText("Noch keine Prüfungen",{exact:true}).waitFor();
     // An own check carries its brief. An agent created from the form comes back ticked, with what was typed.
     await click("Prüfung anlegen");
     await sheet.getByRole("button",{name:/^Art: Pentest/}).click();await page.getByRole("option",{name:"Eigene Prüfung",exact:true}).click();
     assert(await sheet.getByLabel("Auftrag").evaluate(e=>e.required));
     await sheet.getByLabel("Auftrag").fill("Nur die Rechnungs-API");
-    await click("Neuer Agent");await sheet.getByLabel("Name",{exact:true}).fill("Rechnungen");
+    await sheet.locator("#scan-more>summary").click();await click("Neuer Agent");await sheet.getByLabel("Name",{exact:true}).fill("Rechnungen");
     await sheet.locator('input[value="ruff.security"]').check();await click("Anlegen");
     assert.equal(await sheet.getByLabel("Auftrag").inputValue(),"Nur die Rechnungs-API");
     assert.equal(await sheet.locator('input[name="agents"]:checked').count(),2);
-    await click("Anlegen");await content.getByText(/^Eigene Prüfung · Claude Code · /).waitFor();
+    await click("Anlegen");await content.getByText("Eigene Prüfung · Claude Code",{exact:true}).waitFor();
     await click("Eigene Prüfung");await content.locator(".scan-page .brief").getByText("Nur die Rechnungs-API").waitFor();
-    await click("Bearbeiten");await sheet.getByRole("button",{name:/^Art: Eigene Prüfung/}).waitFor();
+    await more("Bearbeiten");await sheet.getByRole("button",{name:/^Art: Eigene Prüfung/}).waitFor();
     assert.equal(await sheet.getByLabel("Auftrag").inputValue(),"Nur die Rechnungs-API");
     await click("Löschen");await click("Wirklich löschen?");await page.getByText("Noch keine Prüfungen",{exact:true}).waitFor();
     await nav("Übersicht");assert.equal(await content.getByRole("button",{name:/starten/i}).count(),0);
@@ -289,7 +291,7 @@ const { chromium } = require("playwright");
     await click("Fix-Auftrag kopieren");await page.locator("#message").getByText("Fix-Auftrag kopiert · 1 Befund",{exact:true}).waitFor();
     await content.locator(".back").click();await page.locator("[data-issue]").waitFor();
     // The list exports what it shows: the task as a file, or one row per place.
-    const saved=async kind=>{await click("Exportieren");await sheet.getByText("1 Befund · 1 Fundstelle, wie die Liste sie gerade zeigt.",{exact:true}).waitFor();await sheet.locator('[data-share="'+kind+'"]').click();await page.locator("#modal").waitFor({state:"hidden"});return page.evaluate(()=>window.saved)};
+    const saved=async kind=>{await more("Exportieren");await sheet.getByText("1 Befund · 1 Fundstelle, wie die Liste sie gerade zeigt.",{exact:true}).waitFor();await sheet.locator('[data-share="'+kind+'"]').click();await page.locator("#modal").waitFor({state:"hidden"});return page.evaluate(()=>window.saved)};
     const md=await saved("md");assert.equal(md.format,"md");
     assert.match(md.text,/^# Sicherheitsbefunde beheben · Portal\n\n1 Befund · 1 Fundstelle · Stand /);
     assert(md.text.includes("## 1. Prüfnotiz\n")&&md.text.includes("  - `https://portal.invalid/login`"),md.text);
@@ -343,7 +345,7 @@ const { chromium } = require("playwright");
       if(phone)await page.locator("aside").waitFor({state:"hidden"});
       if(key)await page.locator('#content [data-page="'+name+'"]').click();
     };
-    for(const width of [780,1220]){
+    for(const width of [920,1220]){
       await page.setViewportSize({width,height:650});
       for(const name of views){
         await show(name);
@@ -351,10 +353,12 @@ const { chromium } = require("playwright");
       }
     }
     // Phone width: the sidebar is a drawer that closes after a choice.
-    await page.setViewportSize({width:390,height:700});await page.locator("aside").waitFor({state:"hidden"});
-    for(const name of views){
-      await show(name,true);
-      assert(await page.evaluate(()=>document.querySelector("main").scrollWidth<=document.querySelector("main").clientWidth+1),"Überlauf "+name+" 390");
+    for(const width of [780,390]){
+      await page.setViewportSize({width,height:700});await page.locator("aside").waitFor({state:"hidden"});
+      for(const name of views){
+        await show(name,true);
+        assert(await page.evaluate(()=>document.querySelector("main").scrollWidth<=document.querySelector("main").clientWidth+1),"Überlauf "+name+" "+width);
+      }
     }
     await page.setViewportSize({width:1220,height:650});await page.locator("aside").waitFor();
     await page.emulateMedia({colorScheme:"dark",reducedMotion:"reduce"});

@@ -64,7 +64,7 @@ const accessRow=(name,a,tools)=>'<div class="record">'+icon("pentest")+'<span cl
 const accessRows=()=>accessRow("Claude Code",access?.claude,"")+accessRow("Codex"+(data.codexModel?" · "+safe(data.codexModel):""),access?.codex,access?.codex&&!access.codex.ok?btn("codexLogin","Anmelden"):"");
 async function askAccess(){
  try{access=await invoke("access")||null}catch(e){const a={ok:false,text:tidy(e)};access={claude:a,codex:a}}
- const el=$("#access");if(el)el.innerHTML=accessRows();
+ const el=$("#access");if(el){el.innerHTML=accessRows();if(!access.claude?.ok)$("#token").open=true}
 }
 function enterPage(){
  const content=$("#content");content.focus({preventScroll:true});$("main").scrollTop=0;
@@ -73,7 +73,7 @@ function enterPage(){
 }
 let trafficQuery="",trafficOffset=0,trafficRows=[],requestVersion=0,trafficTimer;
 // Below this width the sidebar is a drawer over the page.
-const narrow=matchMedia("(max-width:720px)");
+const narrow=matchMedia("(max-width:900px)");
 function fold(value,focus=false){
  document.documentElement.classList.toggle("folded",value);
  $("aside").inert=value;
@@ -89,6 +89,9 @@ $("#fold").onclick=()=>fold(true,true);$("#expand").onclick=()=>fold(false,true)
 (narrow.onchange=()=>fold(narrow.matches||localStorage.getItem("sidebarFolded")==="true"))();
 $("main").addEventListener("click",e=>{if(narrow.matches&&!$("aside").inert){e.stopPropagation();e.preventDefault();fold(true)}},true);
 setInterval(()=>{for(const el of $$("[data-since]"))el.textContent=clock(el.dataset.since,el.dataset.plus)},1000);
+// An open "Mehr" closes with the next click, wherever it lands, and with Escape.
+document.addEventListener("click",e=>{for(const m of $$(".more[open]"))if(!e.target.closest("summary")||!m.contains(e.target))m.open=false});
+document.addEventListener("keydown",e=>{const m=e.key==="Escape"&&$(".more[open]");if(m){m.open=false;m.querySelector("summary").focus()}});
 $("#modal").addEventListener("close",resetMenu);
 async function load(id=project,firstPage){
  const next=await invoke("state",{},id);
@@ -111,7 +114,7 @@ const failure=s=>data.events.find(e=>e.label.startsWith(s.name+" · Fehlgeschlag
 const outcome=s=>s.hits==null?"fehlgeschlagen"+(failure(s)?" · "+failure(s):""):s.hits+(s.kind?" offene Befunde":" Treffer");
 const usage=r=>[r?.modell,r?.tokens?num(r.tokens)+" Tokens":""].filter(Boolean).join(" · ");
 const reportOf=s=>s.kind&&s.hits!=null&&data.reports.find(r=>r.title===s.name+" · "+data.project.name);
-const result=s=>'<small class="result '+(s.hits==null?"bad":s.hits?"open":"ok")+'">Zuletzt '+safe([date(s.last_run),outcome(s),usage(reportOf(s))].filter(Boolean).join(" · "))+'</small>';
+const result=(s,short)=>'<small class="result '+(s.hits==null?"bad":s.hits?"open":"ok")+'">Zuletzt '+safe([date(s.last_run),outcome(s),short?"":usage(reportOf(s))].filter(Boolean).join(" · "))+'</small>';
 const progress=s=>({phase:"Start",steps:0,tokens:0,model:"",plan:[],found:[],routes:[],endpoints:0,lines:[],...s.progress});
 const num=n=>Number(n||0).toLocaleString("de-DE");
 const clientOf=s=>s.client||clients.find(v=>v===data.project.provider)||"";
@@ -167,7 +170,7 @@ const runView={
  endpoints:(s,p)=>num(p.endpoints)+(p.routes.length?" / "+num(p.routes.length):""),
  hits:(s,p)=>num(p.done?ownOf(s).length:p.found.length),
  // Only tabs that have something to show; the counts move with the run.
- tabs:(s,p)=>[["now","Überblick"],p.plan.length&&["plan",s.deep?"Bereiche":"Prüfplan",p.plan.filter(x=>x.s==="fertig").length+"/"+p.plan.length],p.routes.length&&["points","Endpunkte",num(p.routes.length)],p.routes.length&&["map","Karte"],["found","Befunde",runView.hits(s,p)],["cover","Abdeckung"],["reports","Berichte",reportsOf(s).length]].filter(Boolean)
+ tabs:(s,p)=>[["now","Überblick"],p.plan.length&&["plan",s.deep?"Bereiche":"Prüfplan",p.plan.filter(x=>x.s==="fertig").length+"/"+p.plan.length],p.routes.length&&["points","Endpunkte",num(p.routes.length)],["found","Befunde",runView.hits(s,p)],["cover","Abdeckung"],["reports","Berichte",reportsOf(s).length]].filter(Boolean)
   .map(([k,l,n])=>'<button data-look="'+safe(JSON.stringify({tab:k}))+'" aria-current="'+(k===view.tab?"page":"false")+'">'+l+(n===undefined?"":'<b>'+n+'</b>')+'</button>').join(""),
  // The areas in work side by side, each with what its reviewer does right now.
  lanes:(s,p)=>{
@@ -245,22 +248,22 @@ function scanPage(s){
  const p=pic(s),live=s.running||!!s.progress,fresh=!live&&!s.last_run,r=reportsOf(s)[0],done=p.plan.filter(x=>x.s==="fertig").length,about=themes[s.topic]?.[1];
  const tab=view.tab||(view.tab="now"),panel=(k,body)=>'<section data-panel="'+k+'"'+(k===tab?"":" hidden")+'>'+body+'</section>',tile=(l,name)=>'<div><span>'+l+'</span>'+part(name,"strong")+'</div>';
  const interim=s.deep&&(s.progress?.teile||0)>1;
- const run=s.running?'<button data-stop-scan="'+s.id+'">Abbrechen</button>':(resumable(s)?'<button data-run-scan="'+s.id+'" data-fresh="1">Neu starten</button>':"")+'<button class="primary" data-run-scan="'+s.id+'">'+(resumable(s)?"Fortsetzen":"Starten")+'</button>';
+ const run=s.running?'<button data-stop-scan="'+s.id+'">Abbrechen</button>':'<button class="primary" data-run-scan="'+s.id+'">'+(resumable(s)?"Fortsetzen":"Starten")+'</button>';
  const last=!live&&s.last_run?'<p class="last">'+result(s)+'</p>':"",brief=(about?'<p class="brief">'+safe(about)+'</p>':"")+(s.focus?'<p class="brief"><small>Auftrag</small>'+safe(s.focus)+'</p>':"");
  const now=(s.hits==null&&s.last_run&&!s.running?alertBox(failure(s)||"Der letzte Lauf ist fehlgeschlagen."):"")+
   (resumable(s)?'<p class="note">'+safe("Unterbrochen"+(p.plan.length?" nach "+done+" von "+p.plan.length+(s.deep?" Bereichen":" Punkten"):"")+". „Fortsetzen“ macht an dieser Stelle weiter"+(interim?", „Zwischenbericht“ schreibt einen Bericht aus dem bisher Geprüften.":"."))+'</p>':"")+last+brief+
   (live?part("lanes","div","lanes")+part("bar","div","run-bar"):"")+
   '<div'+(s.running?' class="live-grid"':"")+'><section><h2 class="section-title">'+(live?"Zuletzt gefunden":"Offene Befunde")+'</h2>'+part("latest","div")+'</section>'+(s.running?'<section class="card"><h2 class="section-title">Aktivität</h2>'+part("log","ol","run-log")+'</section>':"")+'</div>';
  return back("scans","Prüfungen")+'<div class="scan-page" data-run-panel="'+s.id+'">'+
-  '<div class="finding-head">'+part("stand")+'<span>'+safe(kindLine(s).join(" · ")||"Code-Review")+'</span><span>'+safe(rhythm(s))+'</span></div>'+
-  heading(s.name,(interim?'<button data-part-report="'+s.id+'">Zwischenbericht</button>':"")+(r&&!s.running?'<button data-report="'+r.id+'">Bericht öffnen</button>':"")+'<button data-clone-scan="'+s.id+'">Klonen</button><button data-edit-scan="'+s.id+'">Bearbeiten</button>'+run)+
+  '<div class="finding-head">'+part("stand")+'<span>'+safe(kindLine(s).join(" · ")||"Code-Review")+'</span>'+(s.days?'<span>'+safe(rhythm(s))+'</span>':"")+'</div>'+
+  heading(s.name,(r&&!s.running?'<button data-report="'+r.id+'">Bericht öffnen</button>':"")+more((interim?'<button data-part-report="'+s.id+'">Zwischenbericht</button>':"")+(resumable(s)?'<button data-run-scan="'+s.id+'" data-fresh="1">Neu starten</button>':"")+'<button data-edit-scan="'+s.id+'">Bearbeiten</button><button data-clone-scan="'+s.id+'">Klonen</button>')+run)+
   // A code review and a check that never ran have no run to show: what they are, and what they use.
   (!s.kind||fresh?last+brief+(fresh?'<div class="blank">'+art("scan")+'<span>Noch nicht gelaufen</span><small>'+(s.kind?"„Starten“ prüft den Code des Projekts, nur lesend.":"„Starten“ lässt die Agents über den Projektordner laufen.")+'</small></div>':"")+coverOf(s):
    (s.running?part("stage","ol","stages"):"")+
    '<div class="facts">'+tile("Laufzeit","time")+tile("Modell","model")+tile("Tokens","tokens")+(s.deep?tile("Bereiche","areas"):tile("Schritte","steps"))+tile("Endpunkte","endpoints")+tile("Befunde","hits")+'</div>'+
    part("tabs","div","tabs")+panel("now",now)+panel("plan",part("plan","div"))+
-   panel("points",search("point-search",view.q||"","Endpunkt, Datei oder Zweck")+part("points","div"))+
-   panel("map",part("map","div"))+panel("found",part("found","div"))+panel("cover",coverOf(s))+panel("reports",pastOf(s)))+'</div>';
+   panel("points",search("point-search",view.q||"","Endpunkt, Datei oder Zweck")+part("points","div")+'<h2 class="section-title">Nach API-Bereich</h2>'+part("map","div"))+
+   panel("found",part("found","div"))+panel("cover",coverOf(s))+panel("reports",pastOf(s)))+'</div>';
 }
 // Another tab or filter of the open check: only what is visible is painted, nothing is drawn again.
 function showScan(){
@@ -277,7 +280,8 @@ const ticking=s=>{const plus=s.progress?.before||0;return '<span data-since="'+s
 function scanRow(s,readonly){
  const agentName=id=>data.agents.find(a=>a.id===id)?.name||"Entfernter Agent";
  const p=s.progress||{},cut=resumable(s)?'<small class="result open">Unterbrochen'+(p.plan?.length?" · "+p.plan.filter(x=>x.s==="fertig").length+" von "+p.plan.length+(s.deep?" Bereichen":" Punkten"):"")+(p.found?.length?" · "+count(p.found.length,"Befund","Befunde")+" bisher":"")+'</small>':"";
- return '<div class="record" data-key="'+s.id+'">'+icon(s.kind?"pentest":"scans")+'<div class="grow">'+(readonly?'<strong>'+safe(s.name)+'</strong>':'<button class="text-link" data-scan="'+s.id+'">'+safe(s.name)+'</button>')+'<small>'+safe([...kindLine(s),...s.agents.map(agentName)].join(" · "))+'</small><small>'+safe(rhythm(s)+(s.next?" · nächster Lauf "+date(s.next):""))+'</small>'+(!s.running&&s.last_run?result(s):'')+cut+'</div><div class="tools"><button data-result="'+s.id+'">Öffnen</button>'+(readonly?"":(resumable(s)?'<button data-run-scan="'+s.id+'" data-fresh="1">Neu starten</button>':"")+'<button data-run-scan="'+s.id+'"'+(s.running?' disabled aria-busy="true">Läuft …':'>'+(resumable(s)?"Fortsetzen":"Starten"))+'</button>')+'</div>'+(s.running?runPanel(s):'')+'</div>';
+ return '<div class="record scan-row" data-key="'+s.id+'">'+icon(s.kind?"pentest":"scans")+'<div class="grow"><button class="text-link" data-scan="'+s.id+'">'+safe(s.name)+'</button><small>'+safe((s.kind?kindLine(s):s.agents.map(agentName)).join(" · "))+'</small>'+(s.days?'<small>'+safe(rhythm(s)+(s.next?" · nächster Lauf "+date(s.next):""))+'</small>':"")+(cut||(!s.running&&s.last_run?result(s,true):""))+'</div>'+
+  (readonly?icon("right"):'<div class="tools"><button data-run-scan="'+s.id+'"'+(s.running?' disabled aria-busy="true">Läuft …':'>'+(resumable(s)?"Fortsetzen":"Starten"))+'</button></div>')+(s.running?runPanel(s):'')+'</div>';
 }
 // The header shows every running pentest, whatever project and page are open.
 function paintRuns(){
@@ -387,6 +391,8 @@ const blankArt={scans:"scan",issues:"clear",reports:"reports",overview:"activity
 const topics=[[/secret|gitleaks/,"key"],[/workflow|actionlint|zizmor|\bci\b/,"flow"],[/crypto|tls/,"unlock"],[/setting|docker|hadolint|compose|checkov/,"shield"],[/osv|audit|trivy|grype|syft|guarddog/,"deps"],[/drf|django|sql/,"data"],[/client|eslint|^js\.|vue/,"laptop"],[/ast|custom/,"puzzle"],[/shell|process/,"keyboard"]];
 const topicArt=name=>art((topics.find(([re])=>re.test(String(name).toLowerCase()))||[0,"bug"])[1]);
 const empty=(kind,text)=>'<div class="blank">'+art(blankArt[kind]||"puzzle")+'<span>'+safe(text)+'</span></div>';
+// Actions that are needed now and then wait behind one button; the page shows the one that matters.
+const more=items=>items?'<details class="more"><summary aria-label="Weitere Aktionen" title="Weitere Aktionen">Mehr</summary><div class="more-menu">'+items+'</div></details>':"";
 const search=(id,value,placeholder)=>'<label class="search">'+icon("search")+'<input type="search" id="'+id+'" maxlength="180" aria-label="'+placeholder+'" placeholder="'+placeholder+'" value="'+safe(value)+'"></label>';
 function form(action,heading,fields,submit,scoped=true){
  dialog('<h2>'+safe(heading)+'</h2><form data-save="'+action+'">'+fields+'<div class="form-end"><button type="submit" class="primary">'+safe(submit)+'</button></div></form>',scoped);
@@ -464,11 +470,10 @@ function render(){
  if(!project){content.innerHTML='<section class="onboard">'+art("projects")+'<h1>Projekte</h1>'+btn("create","Projekt anlegen",true)+'</section>';return}
  if(page==="overview"){
   const open=grouped(data.issues.filter(isOpen));
-  content.innerHTML=heading("Übersicht","")+(!data.scans.length&&!data.issues.length&&!data.events.length?'<div class="blank">'+art("scan")+'<span>Noch keine Prüfungen</span><button data-page="scans">Zu den Prüfungen</button></div>':
-   '<div class="overview-counts">'+levels.slice(0,4).map(l=>'<button data-page="issues" data-severity="'+l+'">'+pill(l)+'<strong>'+open.filter(g=>g[0].schweregrad===l).length+'</strong></button>').join("")+'</div>'+
+  content.innerHTML=heading("Übersicht","")+(!data.scans.length&&!data.issues.length?'<div class="blank">'+art("scan")+'<span>Noch keine Prüfungen</span><button data-page="scans">Zu den Prüfungen</button></div>':
+   '<div class="overview-counts strip">'+levels.slice(0,4).map(l=>'<button data-page="issues" data-severity="'+l+'">'+pill(l)+'<strong>'+open.filter(g=>g[0].schweregrad===l).length+'</strong></button>').join("")+'</div>'+
    '<section><h2 class="section-title">Offene Befunde</h2>'+(open.length?'<div class="records">'+open.slice(0,5).map(issueRow).join("")+'</div>'+(open.length>5?'<p class="note">'+btn("issues","Alle "+open.length+" ansehen")+'</p>':''):empty("issues","Keine offenen Befunde"))+'</section>'+
-   '<section><h2 class="section-title">Prüfungen</h2>'+(data.scans.length?'<div class="records">'+data.scans.map(s=>scanRow(s,true)).join("")+'</div>':'<div class="blank">'+art("scan")+'<span>Noch keine Prüfungen</span><button data-page="scans">Zu den Prüfungen</button></div>')+'</section>'+
-   '<section><h2 class="section-title">Letzte Aktivitäten</h2>'+(data.events.length?'<div class="records">'+data.events.slice(0,5).map(e=>'<div class="record"><span class="grow">'+safe(e.label)+'<small>'+safe(date(e.at))+'</small></span></div>').join("")+'</div>':empty("overview","Noch keine Aktivitäten"))+'</section>');
+   '<section><h2 class="section-title">Prüfungen</h2>'+(data.scans.length?'<div class="records">'+data.scans.map(s=>scanRow(s,true)).join("")+'</div>':'<div class="blank">'+art("scan")+'<span>Noch keine Prüfungen</span><button data-page="scans">Zu den Prüfungen</button></div>')+'</section>');
  }else if(page==="tools"){
   content.innerHTML=heading("Tools",(data.hasSbom?btn("exportSbom","SBOM exportieren"):"")+(data.project.root?btn("recommend","Empfehlungen aktualisieren"):"")+'<button data-act="import" title="OSV-JSON, SARIF, CSV oder Pharen-JSON">Bericht importieren</button>')+
    folderLine()+
@@ -481,7 +486,7 @@ function render(){
   const stage=$("#stage"),hint=()=>{$("#stage-hint").textContent=meaning[stage.value]};
   stage.value=i.stage||"In Prüfung";stage.onchange=hint;hint();
  }else if(page==="issues"){
-  content.innerHTML=heading("Befunde",(data.issues.some(isOpen)?btn("fix","Beheben"):"")+(data.issues.length?btn("share","Exportieren"):"")+btn("import","Importieren")+btn("newIssue","Befund anlegen",true))+
+  content.innerHTML=heading("Befunde",more((data.issues.length?btn("share","Exportieren"):"")+btn("import","Importieren")+btn("newIssue","Befund anlegen"))+(data.issues.some(isOpen)?btn("fix","Beheben",true):""))+
    '<div class="filters">'+search("search",filters.q,"Befunde suchen")+ '<select id="severity" aria-label="Schweregrad">'+opt("","Alle Schweregrade")+levels.map(x=>opt(x)).join("")+'</select><select id="status" aria-label="Status">'+[["","Alle Status"],["offen","Offen"],["neu","Neu, unbewertet"],["bewertet","Bewertet"],["erledigt","Erledigt"]].map(([v,l])=>opt(v,l)).join("")+'</select><select id="scanf" aria-label="Prüfung">'+opt("","Alle Prüfungen")+data.scans.filter(s=>s.last_run).map(s=>opt(String(s.id),s.name+" · "+date(s.last_run))).join("")+'</select></div><div id="items"></div>';
   if(!data.scans.some(s=>String(s.id)===filters.scan&&s.last_run))filters.scan="";
   for(const [k,id] of [["q","search"],["status","status"],["severity","severity"],["scan","scanf"]]){
@@ -513,7 +518,7 @@ function render(){
   content.innerHTML=scanPage(data.scans.find(s=>s.id===view.scan));
  }else if(page==="scans"){
   view=null;
-  content.innerHTML=heading("Prüfungen",btn("newScan","Prüfung anlegen",true))+folderLine()+
+  content.innerHTML=heading("Prüfungen",btn("newScan","Prüfung anlegen",true))+(data.project.root?"":folderLine())+
    (data.scans.length?'<div class="records">'+data.scans.map(s=>scanRow(s)).join("")+'</div>':'<div class="blank">'+art("scan")+'<span>Noch keine Prüfungen</span><small>Agents, ein wöchentliches Code-Review und ein Pentest für dieses Projekt.</small><button class="primary" data-act="setup">Prüfungen einrichten</button></div>')+
    (data.scans.some(s=>s.days)&&!data.worker?'<p class="note">Geplante Prüfungen laufen, solange die App geöffnet ist. '+btn("worker","Auch bei geschlossener App")+'</p>':'');
  }else if(page==="skills"){
@@ -521,15 +526,16 @@ function render(){
    catalogView([["all","Bibliothek · "+data.library.length],["project","Im Projekt · "+data.skills.length],["guides","Review-Leitfäden · "+data.catalog.guides.length]],skillTab);
   renderCatalog();
  }else if(page==="settings"){
-  const p=data.project,counts={agents:data.agents.length,skills:data.library.length,tools:localTools().length,traffic:data.trafficCount};
+  // What was unfolded stays so when a saved value draws the page again.
+  const unfolded=id=>$(id)?.open?" open":"",p=data.project,counts={agents:data.agents.length,skills:data.library.length,tools:localTools().length,traffic:data.trafficCount};
   content.innerHTML=heading("Einstellungen","")+'<div class="column">'+
    '<section class="panel"><h2 class="section-title">Projekt</h2><div class="inline">'+field("Name",'<input id="pname" maxlength="80" value="'+safe(p.name)+'">')+btn("rename","Umbenennen")+'</div>'+folderLine()+'</section>'+
    '<section class="panel"><h2 class="section-title">KI-Zugang</h2><p class="note">Wer prüft, wählst du je Prüfung unter „Durchführung“. Beides läuft über dein Abo, ohne API-Schlüssel.</p>'+
    '<div class="records" id="access">'+accessRows()+'</div>'+
-   '<div class="inline">'+field("Claude Code · Setup-Token",'<input type="password" id="secret" autocomplete="off" placeholder="Neues Token einfügen">')+btn("profileSave","Speichern")+'</div><p class="note">Im Terminal mit „claude setup-token“ erzeugen. Gilt für alle Projekte und ersetzt ein gespeichertes Token. Nur nötig, wenn Claude Code nicht angemeldet ist.</p></section>'+
-   '<section class="panel"><h2 class="section-title">Modelle</h2><p class="note">Stehen in jeder Prüfung unter „Modell“ zur Wahl. Ohne Auswahl läuft das Standardmodell des Programms.</p>'+
+   '<details id="token"'+(access?.claude&&!access.claude.ok?" open":unfolded("#token"))+'><summary>Claude Code mit Setup-Token verbinden</summary><div class="inline">'+field("Claude Code · Setup-Token",'<input type="password" id="secret" autocomplete="off" placeholder="Neues Token einfügen">')+btn("profileSave","Speichern")+'</div><p class="note">Im Terminal mit „claude setup-token“ erzeugen. Gilt für alle Projekte und ersetzt ein gespeichertes Token. Nur nötig, wenn Claude Code nicht angemeldet ist.</p></details></section>'+
+   '<details class="panel" id="models"'+unfolded("#models")+'><summary>Modelle</summary><p class="note">Stehen in jeder Prüfung unter „Modell“ zur Wahl. Ohne Auswahl läuft das Standardmodell des Programms.</p>'+
    clients.map(c=>'<div class="model-line"><small>'+c+'</small><div class="chips">'+(modelsOf(c).map(n=>'<button type="button" data-act="dropModel" data-client="'+c+'" data-name="'+safe(n)+'" aria-label="'+safe(n)+' entfernen">'+safe(n)+'<b>×</b></button>').join("")||'<span>Nur Standard'+(defaultModel(c)?" · "+safe(defaultModel(c)):"")+'</span>')+'</div></div>').join("")+
-   '<div class="inline">'+field("Programm",'<select id="mclient">'+clients.map(v=>opt(v)).join("")+'</select>')+field("Modellname",'<input id="mname" maxlength="80" autocomplete="off" spellcheck="false" placeholder="So, wie ihn das Programm erwartet">')+btn("addModel","Hinzufügen")+'</div></section>'+
+   '<div class="inline">'+field("Programm",'<select id="mclient">'+clients.map(v=>opt(v)).join("")+'</select>')+field("Modellname",'<input id="mname" maxlength="80" autocomplete="off" spellcheck="false" placeholder="So, wie ihn das Programm erwartet">')+btn("addModel","Hinzufügen")+'</div></details>'+
    '<section><h2 class="section-title">Bausteine</h2><div class="overview-counts">'+Object.entries(counts).map(([key,count])=>'<button data-page="'+key+'">'+icon(key)+'<span>'+names[key]+'</span><strong>'+count+'</strong></button>').join("")+'</div></section>'+
    '<section class="panel danger-zone"><div class="grow"><strong>Projekt löschen</strong><small>Entfernt Prüfungen, Agents, Befunde und Berichte dieses Projekts aus der App. Der Projektordner bleibt unberührt.</small></div><button class="danger" data-act="askDelete">Löschen …</button></section></div>';
  }else if(page==="traffic"){
@@ -609,13 +615,13 @@ function scanForm(s,d){
   field("Art",'<select name="kind">'+opt("pentest","Pentest")+Object.entries(themes).map(([k,v])=>opt(k,v[0])).join("")+opt("own","Eigene Prüfung")+opt("","Code-Review")+'</select>')+
   field("Auftrag",'<textarea name="brief" maxlength="2000" placeholder="Was soll geprüft werden? Zum Beispiel: nur die Rechnungs-API, Schwerpunkt Mandantentrennung."></textarea>')+
   field("Durchführung",'<select name="client">'+clients.map(v=>opt(v)).join("")+'</select>')+
-  field("Modell",'<select name="model"></select>')+
   field("Tiefe",'<select name="depth">'+opt("","Standard")+opt("deep","Deep Scan")+'</select>')+
-  field("Gleichzeitig",'<select name="team">'+[1,3,6,10].map(n=>opt(n,count(n,"Bereich","Bereiche"))).join("")+'</select>')+'<p class="note" id="kind-note"></p>'+
+  '<p class="note" id="kind-note"></p><details id="scan-more"><summary>Weitere Einstellungen</summary>'+field("Modell",'<select name="model"></select>')+
+  field("Gleichzeitig",'<select name="team">'+[1,3,6,10].map(n=>opt(n,count(n,"Bereich","Bereiche"))).join("")+'</select>')+
   (data.agents.length?'<fieldset class="selection"><legend>Agents</legend>'+data.agents.map(a=>'<label><input type="checkbox" name="agents" value="'+a.id+'" '+(!s||s.agents.includes(a.id)?"checked":"")+'>'+safe(a.name)+'<small>'+count(a.skills.length,"Skill","Skills")+'</small></label>').join("")+'</fieldset>':'')+
   '<button type="button" class="add" data-act="agentFromScan">'+icon("create")+'Neuer Agent</button>'+
   field("Rhythmus",'<select name="rhythm">'+opt("","Manuell")+opt("week","Wöchentlich")+opt("day","Täglich")+'</select>')+
-  '<div class="pair">'+field("Wochentag",'<select name="weekday">'+weekdays.map((d,i)=>opt(i+1,d)).join("")+'</select>')+field("Uhrzeit",'<input name="at" type="time" required>')+'</div>',s?"Speichern":"Anlegen");
+  '<div class="pair">'+field("Wochentag",'<select name="weekday">'+weekdays.map((d,i)=>opt(i+1,d)).join("")+'</select>')+field("Uhrzeit",'<input name="at" type="time" required>')+'</div></details>',s?"Speichern":"Anlegen");
  const f=$("#sheet form"),e=f.elements,boxes=[...f.querySelectorAll("[name=agents]")],submit=f.querySelector("button[type=submit]"),note=$("#kind-note");
  f.dataset.id=s?.id||"";e.name.value=s?.name||"";e.at.value=s?.at||"07:00";e.kind.value=!s?"pentest":s.topic||(s.focus?"own":s.kind);e.brief.value=s?.focus||"";e.depth.value=s?.deep?"deep":"";e.team.value=String(s?.team||3);
  e.client.value=s?.client||(s&&clients.includes(data.project.provider)?data.project.provider:clients[0]);
@@ -631,6 +637,7 @@ function scanForm(s,d){
  }
  // The saved models of the chosen program; a model the check still has but the list lost stays selectable.
  const models=cur=>{const l=modelsOf(e.client.value),std=defaultModel(e.client.value);if(cur&&!l.includes(cur))l.push(cur);e.model.innerHTML=opt("","Standard"+(std?" · "+std:""))+l.map(v=>opt(v)).join("");e.model.value=cur;enhance(f)};
+ if(d||s&&(s.days||s.model))$("#scan-more").open=true;
  models(d?d.model:s?.model||"");
  f.querySelector("[data-act=agentFromScan]").onclick=()=>{draft={...Object.fromEntries(new FormData(f)),agents:boxes.filter(b=>b.checked).map(b=>b.value),id:f.dataset.id,named}};
  const update=()=>{
@@ -641,8 +648,10 @@ function scanForm(s,d){
   submit.disabled=!pentest&&!boxes.some(b=>b.checked);
   if(boxes.length)f.querySelector("legend").textContent=pentest?"Agents zur Vorprüfung":"Agents";
   e.client.closest("label").hidden=e.depth.closest("label").hidden=e.model.closest("label").hidden=!pentest;e.team.closest("label").hidden=!pentest||!e.depth.value;
-  note.innerHTML=pentest?(about?about+" ":"")+(e.client.value==="Codex"?"Läuft über deine ChatGPT-Anmeldung in Codex, nur lesend.":"Läuft über dein Claude-Abo, nur lesend.")+(e.depth.value?" Deep Scan teilt das Projekt in Bereiche und prüft jeden in einem eigenen Durchgang im Zielmodus: jede Pflichtdatei gelesen, jeder Endpunkt mit Sicherheit und Skalierbarkeit. Ohne Obergrenze: so viele Durchgänge, wie das Projekt braucht. Dauert bei großen Projekten viele Stunden und braucht sehr viele Tokens; ein unterbrochener Lauf lässt sich fortsetzen. Mehr Bereiche gleichzeitig sind schneller fertig und brauchen das Limit des Abos schneller auf."+(e.client.value==="Codex"?" Der Lauf erscheint im Codex-Verlauf.":""):"")+(access&&!access[e.client.value==="Codex"?"codex":"claude"].ok?" "+safe(e.client.value)+" ist nicht verbunden. "+link("settings","KI-Zugang einrichten"):""):boxes.length?"":"Ein Code-Review braucht einen Agent.";
+  note.innerHTML=pentest?(about?about+" ":"")+(e.client.value==="Codex"?"Läuft über deine ChatGPT-Anmeldung in Codex, nur lesend.":"Läuft über dein Claude-Abo, nur lesend.")+(e.depth.value?" Deep Scan teilt das Projekt in Bereiche und prüft jeden einzeln. Das dauert bei großen Projekten Stunden und verbraucht viel vom Limit deines Abos; ein unterbrochener Lauf lässt sich fortsetzen."+(e.client.value==="Codex"?" Der Lauf erscheint im Codex-Verlauf.":""):"")+(access&&!access[e.client.value==="Codex"?"codex":"claude"].ok?" "+safe(e.client.value)+" ist nicht verbunden. "+link("settings","KI-Zugang einrichten"):""):boxes.length?"":"Ein Code-Review braucht einen Agent.";
   note.hidden=!note.innerHTML;
+  // A code review is nothing without its agents: they are shown at once.
+  if(!pentest)$("#scan-more").open=true;
  };
  e.kind.onchange=e.depth.onchange=e.rhythm.onchange=update;e.client.onchange=()=>{models("");update()};for(const b of boxes)b.onchange=update;update();
  if(s)submit.insertAdjacentHTML("beforebegin",'<button type="button" data-delete-scan="'+s.id+'">Löschen</button>');
