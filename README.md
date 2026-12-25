@@ -58,6 +58,28 @@ open "bundles/Pharen Security.app"
 
 Then pick a project folder and connect Claude Code or Codex under *Einstellungen → KI-Zugang*. The app's interface is German.
 
+## Terminal and MCP
+
+The same workspace works without the window. `pharen` ships beside the app; there is no account and no server.
+
+```bash
+pharen scan                        # review the current folder
+pharen scan --diff origin/main     # only what a branch changed
+pharen findings                    # open findings, worst first
+pharen finding PT-3                # evidence and fix
+pharen report --format pdf         # the last report
+```
+
+`--fail-on high` ends with exit code 2 when open findings of that severity remain, and `pharen findings --format sarif` feeds GitHub code scanning. `pharen help` lists everything; its output is German.
+
+As an MCP server it lets your coding agent start scans, read findings and record decisions:
+
+```bash
+claude mcp add pharen -- pharen mcp
+```
+
+Checks started here appear in the app and the other way round.
+
 ## The skills
 
 The briefs the app runs are plain agent skills in [`skills/`](skills):

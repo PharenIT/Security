@@ -17,6 +17,7 @@ FunctionEnd
 Section
  SetOutPath "$INSTDIR"
  File "..\bundles\windows\pharen-security.exe"
+ File "..\bundles\windows\pharen.exe"
  File "..\bundles\windows\WebView2Loader.dll"
  File "..\bundles\windows\libunwind.dll"
  SetOutPath "$INSTDIR\scanners"
@@ -41,6 +42,7 @@ SectionEnd
 Section "Uninstall"
  Delete "$SMPROGRAMS\Pharen Security.lnk"
  Delete "$INSTDIR\pharen-security.exe"
+ Delete "$INSTDIR\pharen.exe"
  Delete "$INSTDIR\WebView2Loader.dll"
  Delete "$INSTDIR\libunwind.dll"
  Delete "$INSTDIR\Uninstall.exe"

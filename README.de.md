@@ -58,6 +58,28 @@ open "bundles/Pharen Security.app"
 
 Danach einen Projektordner wählen und unter *Einstellungen → KI-Zugang* Claude Code oder Codex verbinden.
 
+## Terminal und MCP
+
+Derselbe Arbeitsbereich geht auch ohne Fenster. `pharen` liegt neben der App; es gibt kein Konto und keinen Server.
+
+```bash
+pharen scan                        # den aktuellen Ordner prüfen
+pharen scan --diff origin/main     # nur, was ein Branch geändert hat
+pharen findings                    # offene Befunde, schwere zuerst
+pharen finding PT-3                # Beleg und Behebung
+pharen report --format pdf         # der letzte Bericht
+```
+
+Mit `--fail-on hoch` endet der Befehl mit Exit-Code 2, wenn offene Befunde ab dieser Schwere bleiben. `pharen findings --format sarif` liefert die Befunde für GitHub Code Scanning. Alle Befehle zeigt `pharen help`.
+
+Als MCP-Server kann euer Coding-Agent damit Prüfungen starten, Befunde lesen und Entscheidungen festhalten:
+
+```bash
+claude mcp add pharen -- pharen mcp
+```
+
+Hier gestartete Prüfungen erscheinen in der App und umgekehrt.
+
 ## Die Skills
 
 Die Aufträge, die die App ausführt, liegen als Agent-Skills in [`skills/`](skills):

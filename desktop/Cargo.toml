@@ -2,6 +2,7 @@
 name = "pharen-security"
 version = "0.1.0"
 edition = "2021"
+default-run = "pharen-security"
 
 [dependencies]
 tauri = { version = "2.11", features = ["custom-protocol"] }
@@ -21,6 +22,7 @@ walkdir = "2"
 dirs = "7"
 tempfile = "3"
 base64="0.22"
+ctrlc = "3"
 
 [target.'cfg(windows)'.dependencies]
 windows = { version = "0.62", features = ["ApplicationModel", "Management_Deployment"] }
