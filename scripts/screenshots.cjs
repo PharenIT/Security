@@ -18,10 +18,10 @@ const { chromium } = require("playwright");
     // The wait lets the view's transition end.
     const shot = async (on, name) => { await on.waitForTimeout(900); await on.screenshot({ path: path.resolve(__dirname, "../docs", name + ".png") }); };
     await shot(page, "overview");
-    await click("Prüfungen"); await click("Öffnen");
+    await click("Prüfungen"); await page.locator("[data-scan]").first().click();
     await shot(page, "check");
     await tab("Endpunkte"); await shot(page, "endpoints");
-    await tab("Karte"); await shot(page, "map");
+    await page.locator('[data-part="map"]').scrollIntoViewIfNeeded(); await page.locator("main").evaluate(m => m.scrollBy(0, m.clientHeight / 1.4)); await shot(page, "map");
     await click("Befunde"); await shot(page, "findings");
     await shot(await open("light"), "overview-light");
   } finally {
