@@ -5,6 +5,6 @@
   "author": { "name": "Pharen" },
   "homepage": "https://github.com/PharenIT/Security",
   "repository": "https://github.com/PharenIT/Security",
-  "license": "PolyForm-Noncommercial-1.0.0",
+  "license": "Apache-2.0",
   "keywords": ["security", "audit", "pentest", "code-review", "owasp", "django", "vue", "scalability", "gdpr"]
 }

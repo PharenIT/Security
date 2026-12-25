@@ -2,7 +2,7 @@
 
 **KI-Sicherheitsprüfung und White-Box-Pentest für den eigenen Code – als native Desktop-App, als Claude-Code-Plugin und als Agent-Skills für Codex.**
 
-[English](README.md) · [Website](https://pharenit.github.io/Security/) · Privat kostenlos, im Unternehmen einmalig 100 € · von [Pharen](https://pharen.de)
+[English](README.md) · [Website](https://pharenit.github.io/Security/) · Open Source und kostenlos · von [Pharen](https://pharen.de)
 
 Pharen Security liest euer Repository, ändert nichts und liefert einen Bericht, mit dem Entwicklung und Geschäftsführung arbeiten können: jeder Endpunkt, jeder Befund mit Datei und Zeile, dazu die Schritte zum Nachvollziehen und Beheben. Es läuft über das KI-Abo, das ihr schon habt (Claude Code oder Codex): kein API-Schlüssel und kein weiterer Dienst, der euren Code bekommt.
 
@@ -146,7 +146,7 @@ Die Vorschau zeigt die Oberfläche mit Beispieldaten unter `http://localhost:417
 
 ## Lizenz
 
-Pharen Security ist quelloffen einsehbar unter der [PolyForm Noncommercial License 1.0.0](LICENSE.md): kostenlos für private und andere nicht kommerzielle Nutzung. Für die Nutzung im Unternehmen braucht es eine kommerzielle Lizenz für einmalig 100 € – [Pharen kontaktieren](https://pharen.de/kontakt).
+Pharen Security ist Open Source unter der [Apache-Lizenz 2.0](LICENSE): Ihr dürft es kostenlos nutzen, ändern und weitergeben, auch im Unternehmen.
 
 `skills/security-audit` bleibt unter seiner MIT-Lizenz, die mitgelieferten Scanner behalten ihre eigenen.
 

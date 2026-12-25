@@ -1,7 +1,7 @@
 ---
 name: pharen-audit
 description: Read-only white-box review of your own repository that ends in a report for developers and management. Five topics - security (default), scalability, AI slop, reliability, data protection (GDPR basics). Reviews a whole repository or only the changes of a branch or pull request. Use for "audit this repo", "review this PR for security", "white-box pentest", "security review", "does this scale", "find AI slop", "check reliability", "GDPR check", or in German "Pentest", "Sicherheitsprüfung", "Skalierung prüfen", "AI-Slop finden", "Zuverlässigkeit prüfen", "Datenschutz prüfen". Works on any stack, with extra depth for Django, Vue, Python, TypeScript, CI/CD and containers.
-license: PolyForm-Noncommercial-1.0.0
+license: Apache-2.0
 metadata:
   author: Pharen
   homepage: https://github.com/PharenIT/Security
