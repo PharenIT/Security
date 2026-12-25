@@ -21,10 +21,30 @@ pub fn executable() -> Result<PathBuf> {
     ];
     #[cfg(not(any(target_os = "macos", target_os = "windows")))]
     let paths = vec![PathBuf::from("/usr/bin/codex")];
-    paths
+    let path = paths
         .into_iter()
-        .find(|p| p.is_absolute() && p.is_file())
-        .ok_or_else(|| anyhow!("Offizieller Codex-Client am unterstützten Installationsort fehlt"))
+        .find(|p| p.is_absolute() && p.is_file());
+    #[cfg(windows)]
+    let path = path.or_else(store_executable);
+    path.ok_or_else(|| anyhow!("Offizieller Codex-Client am unterstützten Installationsort fehlt"))
+}
+#[cfg(windows)]
+fn store_executable() -> Option<PathBuf> {
+    use windows::{core::HSTRING, Management::Deployment::PackageManager};
+    // The Store changes the versioned directory with every update. Ask for the
+    // current user's registered package, never a program from the project path.
+    let packages = PackageManager::new()
+        .ok()?
+        .FindPackagesByUserSecurityIdPackageFamilyName(
+            &HSTRING::new(),
+            &HSTRING::from("OpenAI.Codex_2p2nqsd0c76g0"),
+        )
+        .ok()?;
+    packages
+        .into_iter()
+        .filter_map(|package| package.InstalledPath().ok())
+        .map(|dir| PathBuf::from(dir.to_os_string()).join("app/resources/codex.exe"))
+        .find(|path| path.is_absolute() && path.is_file())
 }
 /// The model Codex runs when a project names none, as its own settings say.
 pub fn model() -> Option<String> {

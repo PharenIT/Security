@@ -240,6 +240,9 @@ fn run_engine(tool: &str, skills: &[&Skill], work: &Path, files: &[PathBuf]) -> 
         anyhow!("{tool} fehlt im App-Paket. Bitte Pharen Security neu installieren.")
     })?;
     let output = work.join(format!("{tool}.sarif"));
+    // Hadolint asks Windows for this folder of the empty profile below and stops when it is missing.
+    #[cfg(windows)]
+    fs::create_dir_all(work.join("AppData/Roaming"))?;
     let mut cmd = Command::new(binary);
     cmd.current_dir(work)
         .env_clear()

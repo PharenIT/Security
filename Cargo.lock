@@ -3048,6 +3048,7 @@ dependencies = [
  "tempfile",
  "ureq",
  "walkdir",
+ "windows",
 ]
 
 [[package]]

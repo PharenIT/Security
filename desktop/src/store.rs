@@ -186,9 +186,10 @@ pub fn open(path: &Path) -> Result<Connection> {
     }
     if version < 12 {
         // The models a check can be set to, per program and for every project; a check without one runs the program's own.
-        // Claude Code starts with the names its --model takes for the latest models.
+        // Use the identifiers accepted by each client's model flag.
         c.execute_batch("BEGIN IMMEDIATE; CREATE TABLE ai_models(client TEXT NOT NULL,name TEXT NOT NULL,PRIMARY KEY(client,name));
-            INSERT INTO ai_models VALUES('Claude Code','fable'),('Claude Code','opus'),('Claude Code','sonnet'),('Claude Code','haiku');
+            INSERT INTO ai_models VALUES('Claude Code','fable'),('Claude Code','opus'),('Claude Code','sonnet'),('Claude Code','haiku'),
+                ('Codex','gpt-6.3-astra');
             ALTER TABLE scans ADD COLUMN model TEXT NOT NULL DEFAULT ''; PRAGMA user_version=12; COMMIT;")?;
     }
     if version < 13 {

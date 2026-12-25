@@ -109,7 +109,8 @@ fn project_setup_rating_rename_and_delete() {
     execute(&mut c, 1, model("Codex", " gpt-x ")).unwrap();
     execute(&mut c, 1, model("Codex", "gpt-x")).unwrap();
     let saved = |c: &Connection| state(c, 1).unwrap()["models"].as_array().unwrap().clone();
-    assert_eq!(saved(&c).len(), 5);
+    assert!(saved(&c).contains(&json!({"client":"Codex","name":"gpt-6.3-astra"})));
+    assert_eq!(saved(&c).len(), 6);
     assert!(saved(&c).contains(&json!({"client":"Codex","name":"gpt-x"})));
     // Only a pentest takes a model, and the run is handed the one of its check.
     let with_model = |kind: &str| {
@@ -220,7 +221,7 @@ fn project_setup_rating_rename_and_delete() {
         },
     )
     .unwrap();
-    assert_eq!(saved(&c).len(), 4);
+    assert_eq!(saved(&c).len(), 5);
     let mut add = |source: &str| {
         execute(
             &mut c,
@@ -1944,6 +1945,37 @@ fn fix_brief_reaches_the_program_as_text() {
         );
     }
     assert!(!base.with_extension("command").exists());
+}
+#[test]
+#[cfg(windows)]
+fn brief_folder_has_no_short_name() {
+    // TEMP names the user folder like this once it has more than eight characters.
+    use std::os::windows::process::CommandExt;
+    let dir = tempfile::tempdir().unwrap();
+    let long = dir.path().join("Ordner mit langem Namen");
+    fs::create_dir(&long).unwrap();
+    let out = std::process::Command::new("cmd")
+        .raw_arg(format!(
+            "/d /c for %I in (\"{}\") do @echo %~sI",
+            long.display()
+        ))
+        .output()
+        .unwrap();
+    let short = String::from_utf8(out.stdout).unwrap();
+    let full = pentest::full(std::path::Path::new(short.trim())).unwrap();
+    assert!(full.is_dir());
+    assert!(full.ends_with("Ordner mit langem Namen"), "{full:?}");
+    let text = full.to_str().unwrap();
+    assert!(!text.contains('~') && !text.starts_with(r"\\?\"), "{text}");
+}
+#[test]
+fn hadolint_runs_in_the_empty_scan_profile() {
+    let dir = tempfile::tempdir().unwrap();
+    let work = dir.path().canonicalize().unwrap();
+    fs::create_dir(work.join("source")).unwrap();
+    fs::write(work.join("source/Dockerfile"), "FROM alpine:latest\n").unwrap();
+    let hits = scanners::analyze(&["hadolint.docker".into()], &work, &[]).unwrap();
+    assert!(hits.iter().any(|i| i.quelle == "Dockerfile"));
 }
 #[test]
 fn live_state_follows_the_plan_the_model_writes() {
